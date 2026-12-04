@@ -93,6 +93,12 @@ existing files on fesecurities.in.
 Brand assets in `public/brand/`: the original logo, a transparent version, and `fe-wordmark.png` (the official
 "SECURITIES PVT LTD / Financial Market Specialists" lettering, cropped for the horizontal header lockup).
 
+## Accessibility widget
+
+The EnableStack accessibility widget ([EnableUser-Suryanshu/enablestack-widget](https://github.com/EnableUser-Suryanshu/enablestack-widget))
+is loaded in `src/app/layout.tsx` from jsDelivr, pinned to `v2.3.1`, with FE blue as its colour and the button on the right.
+To upgrade, change the tag in `ENABLESTACK_SRC`. “Report an Issue” is not configured, so the widget sends nothing anywhere.
+
 ## Contact form
 
 `POST /api/contact` validates with the same zod schema as the client (`src/lib/contact-schema.ts`), rate-limits per IP and has a

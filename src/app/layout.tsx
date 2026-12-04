@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { InvestorNoticesDialog } from "@/components/layout/InvestorNotices";
@@ -9,6 +10,14 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
 import { SITE_URL, jsonLdScript, organizationJsonLd } from "@/lib/seo";
+
+/** EnableStack accessibility widget (github.com/EnableUser-Suryanshu/enablestack-widget). Pin a release tag, never @main. */
+const ENABLESTACK_SRC = "https://cdn.jsdelivr.net/gh/EnableUser-Suryanshu/enablestack-widget@v2.3.1/enablestack-widget.js";
+const ENABLESTACK_CONFIG = {
+  colors: { primary: "#1b78b3" }, // FE blue
+  widgetPosition: { side: "right" },
+  icon: "default",
+};
 
 // Fonts are self-hosted from npm (@fontsource), so builds never depend on fetching Google Fonts.
 const poppins = localFont({
@@ -81,6 +90,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(organizationJsonLd)} />
+        {/* The widget reads this config when it loads, so it is set first, in <head>. */}
+        <script dangerouslySetInnerHTML={{ __html: `window.ENABLESTACK_CONFIG=${JSON.stringify(ENABLESTACK_CONFIG)};` }} />
       </head>
       <body className="min-h-dvh overflow-x-clip">
         <a
@@ -99,6 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <InvestorNoticesDialog />
         <Cursor />
+        <Script id="enablestack-widget" src={ENABLESTACK_SRC} strategy="afterInteractive" />
       </body>
     </html>
   );
