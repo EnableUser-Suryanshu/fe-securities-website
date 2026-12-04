@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   FE Securities — light theme
+   Brand colours come straight from the official logo:
+   FE blue #1B78B3, FE green #239847.
+   Layout language: soft blue-tinted sections, rounded cards, pill buttons,
+   light headings with one bold blue keyword.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0f1c2b;
+  --color-body: #475467;
+  --color-muted: #6b7789;
+  --color-line: #e4eaf1;
+  --color-line-strong: #cdd6e1;
+  --color-paper: #ffffff;
+  --color-mist: #f6f9fc;
+  --color-mist-2: #eef3f8;
+  --color-sky: #f2f8fd;
+
+  --color-fe-blue: #1b78b3;
+  --color-fe-blue-dark: #145d8c;
+  --color-fe-blue-50: #edf5fb;
+  --color-fe-blue-100: #d8e9f6;
+  --color-fe-blue-200: #b5d5ee;
+  --color-fe-green: #239847;
+  --color-fe-green-dark: #1a7536;
+  --color-fe-green-50: #edf7f0;
+  --color-fe-green-100: #d3eedb;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: 0 1px 2px rgb(15 28 43 / 0.04), 0 10px 30px -18px rgb(15 28 43 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(15 28 43 / 0.04), 0 22px 44px -22px rgb(27 120 179 / 0.35);
+
+  --animate-orbit: orbit 64s linear infinite;
+  --animate-orbit-reverse: orbit 64s linear infinite reverse;
+  --animate-orbit-fast: orbit 44s linear infinite reverse;
+  --animate-orbit-fast-reverse: orbit 44s linear infinite;
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-fe-blue-100);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fe-blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Scroll reveals: content is hidden only when JS is running, never for no-JS users */
+.js [data-reveal] { opacity: 0; }
+
+/* Word-by-word headline reveal (words rise out of a mask) */
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+[data-split] .w > span { display: inline-block; will-change: transform; }
+.js [data-split] .w > span { transform: translateY(112%); }
+
+/* Pop-in groups */
+.js [data-pop-group] [data-pop] { opacity: 0; }
+
+/* Tabs: without JS every panel is shown in sequence; with JS only the active one */
+.js [data-tabpanel][data-state="inactive"] { display: none; }
+[data-tabpanel][data-state="active"] { animation: panel-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Rotating hero word */
+.rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.rotator > span { grid-area: 1 / 1; transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.5s; }
+.rotator > span[data-state="before"] { transform: translateY(105%); opacity: 0; }
+.rotator > span[data-state="after"] { transform: translateY(-105%); opacity: 0; }
+
+/* Paused motion (hero toggle, marquee hover) */
+[data-motion="paused"] .animate-orbit,
+[data-motion="paused"] .animate-orbit-reverse,
+[data-motion="paused"] .animate-orbit-fast,
+[data-motion="paused"] .animate-orbit-fast-reverse,
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee,
+[data-motion="paused"] .animate-marquee { animation-play-state: paused; }
+
+/* Rolling link text: the label slides up and an identical copy rolls in from below */
+.roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+.roll > span { display: block; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+.roll > span + span { position: absolute; inset: 0; transform: translateY(100%); }
+a:hover .roll > span:first-child, a:focus-visible .roll > span:first-child { transform: translateY(-100%); }
+a:hover .roll > span + span, a:focus-visible .roll > span + span { transform: translateY(0); }
+
+/* First-visit preloader: only shown when JS runs and the intro has not been seen this session */
+.preloader { display: none; }
+.js:not(.no-intro) .preloader { display: block; animation: preloader-failsafe 0s linear 6s forwards; }
+@keyframes preloader-failsafe { to { visibility: hidden; } }
+
+/* Page-transition curtain */
+.curtain { transform: translateY(100%); }
+
+/* Hide native scrollbars on horizontal pill rows */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .js [data-split] .w > span { transform: none !important; }
+  .js [data-pop-group] [data-pop] { opacity: 1 !important; }
+  .js:not(.no-intro) .preloader { display: none; }
+  .animate-orbit, .animate-orbit-reverse, .animate-orbit-fast, .animate-orbit-fast-reverse, .animate-marquee { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer base {
+  h1, h2, h3, h4 { color: var(--color-ink); letter-spacing: -0.012em; }
+}
+
+@layer components {
+  .container-fe {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .container-fe { padding-inline: 2rem; } }
+
+  /* Small pill above a heading */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-fe-blue-50);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-fe-blue-dark);
+  }
+
+  .card {
+    border-radius: 1.125rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+
+  .link {
+    color: var(--color-fe-blue);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-fe-blue) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: color 0.15s, text-decoration-color 0.15s;
+  }
+  .link:hover {
+    color: var(--color-fe-blue-dark);
+    text-decoration-color: currentColor;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  .prose-fe p + p { margin-top: 0.9rem; }
+
+  /* Simple data table used for regulatory details */
+  .table-fe { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; }
+  .table-fe th, .table-fe td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-line); }
+  .table-fe thead th { background: var(--color-mist); font-size: 0.78rem; font-weight: 600; color: var(--color-ink); }
+  .table-fe thead th:first-child { border-top-left-radius: 0.75rem; }
+  .table-fe thead th:last-child { border-top-right-radius: 0.75rem; }
+  .table-fe tbody tr:last-child > * { border-bottom: 0; }
+  .table-fe tbody th { font-weight: 500; color: var(--color-ink); }
+}
+
+/* Announcement bar closed earlier in this session */
+.bar-closed .announce { display: none; }
+
+/* Investor notices dialog */
+.notices-dialog[open] { animation: dialog-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.notices-dialog[open]::backdrop { animation: backdrop-in 0.3s ease both; }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Range sliders (PMS fee calculator) */
+.fee-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--color-fe-blue) var(--fill, 50%), var(--color-fe-blue-100) var(--fill, 50%)); }
+.fee-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 999px; background: #fff; border: 2px solid var(--color-fe-blue); box-shadow: 0 4px 10px -4px rgb(27 120 179 / 0.6); transition: transform 0.2s; }
+.fee-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--color-fe-blue); }
+.fee-range:hover::-webkit-slider-thumb, .fee-range:focus-visible::-webkit-slider-thumb { transform: scale(1.15); }
+.fee-range:focus-visible { outline: 2px solid var(--color-fe-blue); outline-offset: 6px; }

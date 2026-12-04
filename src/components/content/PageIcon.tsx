@@ -1,0 +1,62 @@
+import {
+  BadgeCheck,
+  BookOpen,
+  BriefcaseBusiness,
+  Building2,
+  CalendarDays,
+  ChartCandlestick,
+  ChartSpline,
+  Coins,
+  FileText,
+  FolderOpen,
+  IdCard,
+  Landmark,
+  LockKeyhole,
+  Mail,
+  MessageSquareWarning,
+  Newspaper,
+  Percent,
+  Phone,
+  Rocket,
+  Scale,
+  ShieldCheck,
+  BellRing,
+  UserPlus,
+  Vault,
+  type LucideProps,
+} from "lucide-react";
+import type { PageInfo } from "@/lib/pages";
+
+const ICONS: Record<PageInfo["icon"], React.ComponentType<LucideProps>> = {
+  building: Building2,
+  phone: Phone,
+  chart: ChartCandlestick,
+  derivatives: ChartSpline,
+  ipo: Rocket,
+  gold: Coins,
+  vault: Vault,
+  briefcase: BriefcaseBusiness,
+  file: FileText,
+  scale: Scale,
+  calendar: CalendarDays,
+  badge: BadgeCheck,
+  percent: Percent,
+  user: UserPlus,
+  rocket: Rocket,
+  message: MessageSquareWarning,
+  landmark: Landmark,
+  book: BookOpen,
+  bell: BellRing,
+  id: IdCard,
+  bank: Landmark,
+  folder: FolderOpen,
+  lock: LockKeyhole,
+  shield: ShieldCheck,
+  news: Newspaper,
+  mail: Mail,
+};
+
+export function PageIcon({ icon, ...props }: { icon: PageInfo["icon"] } & LucideProps) {
+  const Icon = ICONS[icon];
+  return <Icon aria-hidden="true" strokeWidth={1.75} {...props} />;
+}

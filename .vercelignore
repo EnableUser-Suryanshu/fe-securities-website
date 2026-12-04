@@ -1,0 +1,8 @@
+.next
+node_modules
+.data
+.claude
+.env*
+!.env.example
+*.log
+.versions
