@@ -10,15 +10,15 @@
 @theme {
   --color-ink: #0f1c2b;
   --color-body: #475467;
-  --color-muted: #6b7789;
+  --color-muted: #5f6b7d;
   --color-line: #e4eaf1;
-  --color-line-strong: #cdd6e1;
+  --color-line-strong: #7b8697; /* form-control borders need 3:1 (WCAG 1.4.11) */
   --color-paper: #ffffff;
   --color-mist: #f6f9fc;
   --color-mist-2: #eef3f8;
   --color-sky: #f2f8fd;
 
-  --color-fe-blue: #1b78b3;
+  --color-fe-blue: #196aa0; /* darkened from the logo blue #1b78b3 so text meets WCAG AA (4.5:1) even on light-blue tints */
   --color-fe-blue-dark: #145d8c;
   --color-fe-blue-50: #edf5fb;
   --color-fe-blue-100: #d8e9f6;

@@ -48,7 +48,7 @@ export default function ContactPage() {
         facts={[
           { label: "Right now", value: <OfficeStatus /> },
           { label: "Office hours", value: "Mon – Sat, 9 AM – 6 PM" },
-          { label: "Call & trade", value: <a href="tel:01123350670" className="num whitespace-nowrap hover:text-fe-blue">011-23350670</a> },
+          { label: "Call & trade", value: <a href="tel:01123350670" className="num inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">011-23350670</a> },
         ]}
       >
         <ButtonLink href="#inquiry" icon="arrow">
@@ -78,7 +78,7 @@ export default function ContactPage() {
             <ul className="num space-y-0.5">
               {contact.landlines.map((n) => (
                 <li key={n}>
-                  <a href={telHref(n)} className="whitespace-nowrap hover:text-fe-blue">
+                  <a href={telHref(n)} className="inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">
                     {n}
                   </a>
                 </li>

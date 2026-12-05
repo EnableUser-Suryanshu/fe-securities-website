@@ -32,6 +32,10 @@ export function InvestorNoticesDialog() {
     if (!d || d.open) return;
     d.showModal();
     getLenis()?.stop();
+    // Shown once per session, even if the visitor navigates away without closing it.
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {}
   }, []);
 
   const close = useCallback(() => ref.current?.close(), []);
@@ -52,19 +56,34 @@ export function InvestorNoticesDialog() {
     try {
       seen = !!sessionStorage.getItem(SEEN_KEY);
     } catch {}
+    // Open on the visitor's first scroll or pointer interaction rather than on load, so a modal never
+    // greets keyboard and screen-reader users before they reach "Skip to main content" (WCAG 2.4.1).
     let timer: number | undefined;
-    const schedule = () => {
-      timer = window.setTimeout(open, 1200);
+    const trigger = () => {
+      detach();
+      timer = window.setTimeout(open, 600);
+    };
+    const onScroll = () => {
+      if (window.scrollY > 240) trigger();
+    };
+    const detach = () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", trigger);
+    };
+    const arm = () => {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("pointerdown", trigger, { once: true });
     };
     if (!seen) {
-      if (window.__feIntroDone) schedule();
-      else window.addEventListener("fe:intro-done", schedule, { once: true });
+      if (window.__feIntroDone) arm();
+      else window.addEventListener("fe:intro-done", arm, { once: true });
     }
 
     return () => {
       d.removeEventListener("close", onClose);
       window.removeEventListener(OPEN_EVENT, open);
-      window.removeEventListener("fe:intro-done", schedule);
+      window.removeEventListener("fe:intro-done", arm);
+      detach();
       window.clearTimeout(timer);
     };
   }, [open]);
@@ -105,7 +124,14 @@ export function InvestorNoticesDialog() {
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6" data-lenis-prevent>
+        <div
+          // Focusable so keyboard users can scroll the notices (WCAG 2.1.1).
+          tabIndex={0}
+          role="region"
+          aria-label="Investor notices"
+          className="min-h-0 flex-1 overflow-y-auto px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fe-blue/50 sm:px-7 sm:py-6"
+          data-lenis-prevent
+        >
           <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
             <section aria-labelledby="attention-investors">
               <h3 id="attention-investors" className="flex items-center gap-2 text-[0.9375rem] font-semibold">

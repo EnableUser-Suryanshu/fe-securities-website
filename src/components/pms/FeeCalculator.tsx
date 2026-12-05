@@ -205,7 +205,7 @@ export function FeeCalculator() {
               <div key={t.label} className={cn("rounded-2xl p-5", t.accent ? "bg-gradient-to-br from-fe-blue to-fe-blue-dark text-white" : "card")}>
                 <dt className={cn("text-[0.78rem]", t.accent ? "text-white/80" : "text-muted")}>{t.label}</dt>
                 <dd className="num mt-1 text-[1.6rem] font-semibold leading-tight">{t.value}</dd>
-                <dd className={cn("num text-[0.72rem]", t.accent ? "text-white/70" : "text-muted")}>{t.sub}</dd>
+                <dd className={cn("num text-[0.72rem]", t.accent ? "text-white/90" : "text-muted")}>{t.sub}</dd>
               </div>
             ))}
           </dl>

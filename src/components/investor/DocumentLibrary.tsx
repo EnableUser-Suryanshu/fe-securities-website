@@ -101,7 +101,7 @@ export function DocumentLibrary({ documents, categories }: { documents: Investor
               category === c ? "border-fe-blue bg-fe-blue text-white" : "border-line bg-white text-body hover:border-fe-blue/50 hover:text-fe-blue",
             )}
           >
-            {c} <span className={cn("num", category === c ? "text-white/70" : "text-muted")}>({counts[c] ?? 0})</span>
+            {c} <span className={cn("num", category === c ? "text-white/90" : "text-muted")}>({counts[c] ?? 0})</span>
           </button>
         ))}
       </div>
@@ -139,7 +139,7 @@ export function DocumentLibrary({ documents, categories }: { documents: Investor
         </ul>
         </div>
       ) : (
-        <p className="mt-2 rounded-2xl border border-dashed border-line-strong p-6 text-center text-[0.875rem] text-muted">
+        <p className="mt-2 rounded-2xl border border-dashed border-fe-blue-200 p-6 text-center text-[0.875rem] text-muted">
           Nothing matches “{query}”. Try another word or category.
         </p>
       )}

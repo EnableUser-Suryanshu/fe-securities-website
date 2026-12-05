@@ -24,9 +24,11 @@ export default function MarginCollectionPage() {
         <ol className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
           {marginCollectionPoints.map((p, i) => (
             <li key={p.slice(0, 30)} className={`card relative overflow-hidden p-6 ${i === marginCollectionPoints.length - 1 ? "md:col-span-2" : ""}`} data-reveal>
-              <span aria-hidden="true" className="num pointer-events-none absolute -right-1 -top-5 text-[5rem] font-bold leading-none text-fe-blue/[0.07]">
-                {i + 1}
-              </span>
+              <span
+                aria-hidden="true"
+                data-n={i + 1}
+                className="num pointer-events-none absolute -right-1 -top-5 text-[5rem] font-bold leading-none text-fe-blue/[0.07] before:content-[attr(data-n)]"
+              />
               <span className="num grid size-8 place-items-center rounded-full bg-fe-blue text-[0.8125rem] font-semibold text-white">{i + 1}</span>
               <p className="relative mt-3 text-[0.9rem] leading-relaxed text-ink">{p}</p>
             </li>

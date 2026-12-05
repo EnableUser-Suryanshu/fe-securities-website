@@ -58,7 +58,7 @@ export default function ClientBankAccountsPage() {
                   </span>
                   <span className="rounded-full bg-white/15 px-3 py-1 text-[0.72rem] font-medium">{i === 0 ? "Trading" : "PMS"}</span>
                 </div>
-                <p className="relative mt-6 text-[0.75rem] uppercase tracking-wide text-white/70">Name of bank account</p>
+                <p className="relative mt-6 text-[0.75rem] uppercase tracking-wide text-white/90">Name of bank account</p>
                 <p className="relative text-[0.9375rem] font-medium">{b.accountName}</p>
                 <dl className="relative mt-5 grid gap-3 sm:grid-cols-3">
                   {[
@@ -67,7 +67,7 @@ export default function ClientBankAccountsPage() {
                     { k: "MICR no.", v: b.micr },
                   ].map((row) => (
                     <div key={row.k} className="rounded-2xl bg-white/10 px-4 py-3 backdrop-blur">
-                      <dt className="text-[0.72rem] text-white/70">{row.k}</dt>
+                      <dt className="text-[0.72rem] text-white/90">{row.k}</dt>
                       <dd className="mt-1 flex items-center justify-between gap-2">
                         <span className="num font-semibold tracking-wide">{row.v}</span>
                         <CopyButton value={row.v} label={`${b.bank} ${row.k}`} tone="dark" />
@@ -84,7 +84,7 @@ export default function ClientBankAccountsPage() {
                     className="size-24 shrink-0 rounded-xl bg-white object-contain p-1.5 sm:size-28"
                   />
                   <div className="min-w-0">
-                    <p className="text-[0.72rem] text-white/70">Pay by UPI: scan the code or use the UPI ID</p>
+                    <p className="text-[0.72rem] text-white/90">Pay by UPI: scan the code or use the UPI ID</p>
                     <p className="mt-1 flex items-center gap-2">
                       <span className="break-all font-semibold">{b.upi}</span>
                       <CopyButton value={b.upi} label={`${b.bank} UPI ID`} tone="dark" />

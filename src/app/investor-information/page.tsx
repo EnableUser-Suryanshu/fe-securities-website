@@ -125,7 +125,7 @@ const quick = [
       <ul className="space-y-0.5">
         {contact.emails.complaints.map((c) => (
           <li key={c.email}>
-            <a href={`mailto:${c.email}`} className="link break-all text-[0.78rem]">
+            <a href={`mailto:${c.email}`} className="link inline-block break-all py-1 text-[0.78rem]">
               {c.email}
             </a>
           </li>

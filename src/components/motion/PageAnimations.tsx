@@ -106,8 +106,10 @@ export function PageAnimations({ children }: { children: ReactNode }) {
         q("[data-scrub-text]").forEach((el: HTMLElement) => {
           gsap.fromTo(
             el.querySelectorAll("[data-scrub-word]"),
-            { opacity: 0.16 },
-            { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: true } },
+            // Fills in from the muted grey (5.4:1 on white) rather than from near-transparent,
+            // so the text meets WCAG contrast at every scroll position.
+            { color: "#5f6b7d" },
+            { color: "#0f1c2b", stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: true } },
           );
         });
         q("[data-parallax]").forEach((el: HTMLElement) => {

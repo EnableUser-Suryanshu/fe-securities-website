@@ -56,9 +56,12 @@ export default function AdvisoryPage() {
                 className="group card relative overflow-hidden p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-7"
                 data-reveal
               >
-                <span aria-hidden="true" className="num pointer-events-none absolute -right-2 -top-6 text-[6rem] font-bold leading-none text-fe-blue/[0.06]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                {/* Decorative watermark drawn as generated content, so it is not treated as page text. */}
+                <span
+                  aria-hidden="true"
+                  data-n={String(i + 1).padStart(2, "0")}
+                  className="num pointer-events-none absolute -right-2 -top-6 text-[6rem] font-bold leading-none text-fe-blue/[0.06] before:content-[attr(data-n)]"
+                />
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-fe-blue-50 to-fe-blue-100 text-fe-blue transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                     <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
