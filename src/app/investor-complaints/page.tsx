@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { linkName } from "@/lib/link-names";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -35,9 +36,9 @@ export default function InvestorComplaintsPage() {
           { label: "Latest report", value: `${latest.label} ${latestYear.year}` },
         ]}
       >
-        <ButtonLink href={latest.href}>Open the latest report</ButtonLink>
+        <ButtonLink href={latest.href}>{linkName(latest.href) ?? "Latest report"}</ButtonLink>
         <ButtonLink href="/pms/investor-complaints" variant="secondary" icon="arrow">
-          PMS complaint data
+          Investor complaints (Annexure B)
         </ButtonLink>
       </PageHeader>
       <SubNav group="investors" label="Investor pages" />

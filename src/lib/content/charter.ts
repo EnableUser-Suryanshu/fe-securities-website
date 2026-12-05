@@ -137,7 +137,7 @@ export const dpSpecialServices = [
     text: "Depositories also provide value added services such as Basic Services Demat Account (BSDA), transposition cum dematerialization, linkages with Clearing System, and distribution of cash and non-cash corporate benefits (Bonus, Rights, IPOs etc.), stock lending, demat of NSC / KVP, demat of warehouse receipts etc.",
     links: [
       { label: "Basic Services Demat Account (BSDA)", href: "https://www.wealthdiscovery.in/static/Investor_Charter_link.pdf" },
-      { label: "Transposition and clearing linkages", href: NSDL_CHARTER },
+      { label: "Depository Investor Charter, services and grievance mechanism (NSDL)", href: NSDL_CHARTER },
     ],
   },
   {
@@ -148,7 +148,7 @@ export const dpSpecialServices = [
   {
     title: "Digitalization of services provided by the depositories",
     text: "Depositories offer technology solutions and e-facilities to their demat account holders through DPs: e-account opening, online instructions for execution, e-DIS / Demat Gateway, e-CAS facility and miscellaneous services.",
-    links: [{ label: "Details of e-facilities", href: NSDL_CHARTER }],
+    links: [{ label: "Depository Investor Charter, services and grievance mechanism (NSDL)", href: NSDL_CHARTER }],
   },
 ] as const;
 
@@ -163,7 +163,7 @@ export const dpGrievanceMechanism = [
     ],
     links: [
       { label: "SEBI SCORES 2.0", href: links.scores },
-      { label: "CDSL grievance portal", href: links.cdslGrievance },
+      { label: "CDSL grievances", href: links.cdslGrievance },
     ],
   },
   {
@@ -205,11 +205,9 @@ export const dpTermination = {
 };
 
 export const dpCharterLinks = [
-  { label: "List of CDSL depository participants", href: "https://www.cdslindia.com/DP/dplist.aspx" },
-  { label: "Multi-level complaint resolution at the depositories", href: NSDL_CHARTER },
-  { label: "Dos and Don’ts for Investors", href: NSDL_CHARTER },
-  { label: "Rights of investors", href: NSDL_CHARTER },
-  { label: "Responsibilities of Investors", href: NSDL_CHARTER },
+  { label: "CDSL List of Depository Participants", href: "https://www.cdslindia.com/DP/dplist.aspx" },
+  // One link: the NSDL charter covers multi-level complaint resolution, dos and don’ts, and investors’ rights and responsibilities.
+  { label: "Depository Investor Charter, services and grievance mechanism (NSDL)", href: NSDL_CHARTER },
   { label: "Code of Conduct for Depositories", href: "https://www.wealthdiscovery.in/static/codeofconductfordepositories.pdf" },
   { label: "Code of Conduct for Participants", href: "https://www.wealthdiscovery.in/static/codeofconductforparticipants.pdf" },
   { label: "CDSL IPF Policy", href: "https://www.cdslindia.com/downloads/Investors/FAQs/CDSL%20IPF%20Policy.pdf" },

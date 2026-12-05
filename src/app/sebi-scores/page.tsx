@@ -32,7 +32,7 @@ export default function SebiScoresPage() {
           { label: "Details needed", value: <span className="num">5</span> },
         ]}
       >
-        <ButtonLink href={links.scores}>Go to SEBI SCORES</ButtonLink>
+        <ButtonLink href={links.scores}>SEBI SCORES</ButtonLink>
       </PageHeader>
       <SubNav group="investors" label="Investor pages" />
 

@@ -65,6 +65,7 @@ function Slider({
         </span>
       </div>
       <input
+        autoComplete="off"
         id={id}
         type="range"
         min={min}
@@ -132,6 +133,7 @@ export function FeeCalculator() {
             <div className="mt-2 flex items-center rounded-xl border border-line-strong bg-mist/60 focus-within:border-fe-blue focus-within:bg-white focus-within:ring-4 focus-within:ring-fe-blue/15">
               <span className="pl-4 text-[0.875rem] font-medium text-muted">Rs.</span>
               <input
+        autoComplete="off"
                 id={capId}
                 inputMode="numeric"
                 value={inr.format(s.capital)}
@@ -173,6 +175,7 @@ export function FeeCalculator() {
                 <label key={i} className="block">
                   <span className="block text-center text-[0.6875rem] font-medium text-muted">Yr {i + 1}</span>
                   <input
+        autoComplete="off"
                     type="number"
                     value={v}
                     min={-100}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { linkName } from "@/lib/link-names";
 import { cacheLife } from "next/cache";
 import { AlertTriangle, Apple, ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -8,6 +9,7 @@ import { BackToTop } from "@/components/motion/BackToTop";
 import { OpenNoticesButton } from "@/components/layout/InvestorNotices";
 import { services } from "@/lib/services";
 import { company, contact, footerQuickLinks, links, registrations } from "@/lib/site";
+import { telHref } from "@/lib/utils";
 
 async function CopyrightYear() {
   "use cache";
@@ -114,11 +116,16 @@ export function Footer() {
                 <li className="flex gap-2.5">
                   <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fe-blue" />
                   <span className="num">
-                    <a href="tel:01123350670" className="hover:text-fe-blue">
-                      {contact.landlineDisplay}
-                    </a>
+                    {contact.landlines.map((n, i) => (
+                      <span key={n}>
+                        {i > 0 && ", "}
+                        <a href={telHref(n)} aria-label={`Call ${n}`} className="hover:text-fe-blue">
+                          {n}
+                        </a>
+                      </span>
+                    ))}
                     <br />
-                    <a href={contact.mobileHref} className="hover:text-fe-blue">
+                    <a href={contact.mobileHref} aria-label={`Call ${contact.mobile}`} className="hover:text-fe-blue">
                       {contact.mobile}
                     </a>{" "}
                     (mobile &amp; WhatsApp)
@@ -126,7 +133,7 @@ export function Footer() {
                 </li>
                 <li className="flex gap-2.5">
                   <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fe-blue" />
-                  <a href={`mailto:${contact.emails.official}`} className="hover:text-fe-blue">
+                  <a href={`mailto:${contact.emails.official}`} aria-label={`Email ${contact.emails.official}`} className="hover:text-fe-blue">
                     {contact.emails.official}
                   </a>
                 </li>
@@ -136,6 +143,7 @@ export function Footer() {
                   href={links.iosApp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${linkName(links.iosApp)} (opens in a new tab)`}
                   className="flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-white hover:bg-fe-blue-dark"
                 >
                   <Apple aria-hidden="true" className="size-4" />
@@ -146,6 +154,7 @@ export function Footer() {
                   href={links.androidApp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${linkName(links.androidApp)} (opens in a new tab)`}
                   className="flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-white hover:bg-fe-blue-dark"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">

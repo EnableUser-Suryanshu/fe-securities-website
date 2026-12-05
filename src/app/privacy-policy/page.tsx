@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
         ]}
       >
         <ButtonLink href={`mailto:${contact.emails.official}`} variant="secondary">
-          Ask a privacy question
+          Email fes@fesecurities.in
         </ButtonLink>
       </PageHeader>
       <DocLayout doc={privacyPolicy} />

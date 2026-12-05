@@ -26,7 +26,7 @@ export default function PmsDisclosurePage() {
           { label: "Documents", value: <span className="num">{pmsDocuments.disclosure.length}</span> },
         ]}
       />
-      <SubNav group="pms" label="PMS pages" labels={{ "/pms": "Overview" }} />
+      <SubNav group="pms" label="PMS pages" />
       <section aria-label="Documents" className="container-fe py-12 sm:py-16">
         <ul className="grid gap-5 md:grid-cols-3">
           {pmsDocuments.disclosure.map((d) => (

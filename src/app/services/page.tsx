@@ -25,7 +25,7 @@ const accountServices = [
   { title: "Re-KYC", text: "Update or re-verify your KYC details online.", href: links.reKyc, icon: RefreshCw },
   { title: "Account closure", text: "Request closure of your account online.", href: links.closure, icon: LogOut },
   { title: "Fund transfer", text: "Transfer funds to your trading account.", href: links.fundTransfer, icon: Wallet },
-  { title: "Back office", text: "Financial statements, scrip reports and demat holdings.", href: links.backOffice, icon: Landmark },
+  { title: "Back office access", text: "Financial statements, scrip reports and demat holdings.", href: links.backOffice, icon: Landmark },
 ];
 
 function ServicePanel({ s }: { s: Service }) {
@@ -57,7 +57,7 @@ function ServicePanel({ s }: { s: Service }) {
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <ButtonLink href={s.id === "pms" ? "/pms" : `/services/${s.id}`} icon="arrow">
-              Full details
+              {s.title}
             </ButtonLink>
             {s.links.map((l, i) =>
               i === 0 ? (
@@ -176,20 +176,17 @@ export default function ServicesPage() {
               const Icon = PLATFORM_ICONS[p.id];
               return (
                 <li key={p.id} data-reveal>
-                  <SmartLink
-                    href={p.href}
-                    className="group card flex h-full flex-col p-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift"
-                  >
+                  <div className="group card relative flex h-full flex-col p-5 transition-[transform,box-shadow] duration-500 [--stretch-radius:1.125rem] hover:-translate-y-1 hover:shadow-lift">
                     <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-fe-blue-50 to-fe-blue-100 text-fe-blue transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                       <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
                     </span>
                     <span className="mt-4 font-semibold text-ink">{p.name}</span>
                     <span className="mt-1 flex-1 text-[0.8125rem] leading-relaxed text-muted">{p.description}</span>
-                    <span className="num mt-4 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue">
+                    <SmartLink href={p.href} className="stretched-link num mt-4 inline-flex items-center gap-1 self-start text-[0.8125rem] font-semibold text-fe-blue">
                       {p.cta}
                       <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </SmartLink>
+                    </SmartLink>
+                  </div>
                 </li>
               );
             })}
@@ -291,7 +288,7 @@ export default function ServicesPage() {
                   href={links.accountOpeningPdf}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-5 text-[0.875rem] font-medium text-white hover:bg-white/10"
                 >
-                  <FileText aria-hidden="true" className="size-4" /> Procedure (PDF)
+                  <FileText aria-hidden="true" className="size-4" /> Account opening procedure
                 </SmartLink>
               </div>
             </aside>
@@ -309,16 +306,16 @@ export default function ServicesPage() {
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {accountServices.map((a) => (
                 <li key={a.title}>
-                  <SmartLink href={a.href} className="group flex h-full items-start gap-3 rounded-2xl bg-white p-4 transition-shadow hover:shadow-lift">
+                  <div className="group relative flex h-full items-start gap-3 rounded-2xl bg-white p-4 transition-shadow hover:shadow-lift">
                     <a.icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fe-blue" strokeWidth={1.75} />
                     <span>
-                      <span className="flex items-center gap-1 text-[0.875rem] font-semibold text-ink group-hover:text-fe-blue">
+                      <SmartLink href={a.href} className="stretched-link flex items-center gap-1 text-[0.875rem] font-semibold text-ink group-hover:text-fe-blue">
                         {a.title}
                         <ArrowRight aria-hidden="true" className="size-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-                      </span>
+                      </SmartLink>
                       <span className="mt-0.5 block text-[0.78rem] leading-snug text-muted">{a.text}</span>
                     </span>
-                  </SmartLink>
+                  </div>
                 </li>
               ))}
             </ul>

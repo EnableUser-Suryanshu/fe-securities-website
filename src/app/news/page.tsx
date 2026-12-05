@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { ArrowRight, CalendarDays, Newspaper } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -27,7 +27,7 @@ export default function NewsPage() {
         <ul className="grid gap-5 md:grid-cols-2">
           {newsPosts.map((p, i) => (
             <li key={p.slug} data-reveal>
-              <Link
+              <SmartLink
                 href={p.href}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-card transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift"
               >
@@ -46,7 +46,7 @@ export default function NewsPage() {
                     Read <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-              </Link>
+              </SmartLink>
             </li>
           ))}
         </ul>

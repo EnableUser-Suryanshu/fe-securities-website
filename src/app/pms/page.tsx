@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { ArrowRight, Landmark, Sparkles, UsersRound } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -34,12 +34,12 @@ export default function PmsPage() {
           { label: "Investing in", value: "Listed Indian equities" },
         ]}
       >
-        <ButtonLink href={pmsDocuments.disclosure[0].href}>Disclosure document</ButtonLink>
+        <ButtonLink href={pmsDocuments.disclosure[0].href}>PMS Disclosure Documents</ButtonLink>
         <ButtonLink href="/pms/fee-calculator" variant="secondary" icon="arrow">
           Fee calculator
         </ButtonLink>
       </PageHeader>
-      <SubNav group="pms" label="PMS pages" labels={{ "/pms": "Overview" }} />
+      <SubNav group="pms" label="PMS pages" />
 
       <div className="container-fe space-y-16 py-12 sm:py-16">
         <Block id="how" title="How portfolio management" accent="works">
@@ -72,9 +72,9 @@ export default function PmsPage() {
               </p>
               <p className="num mt-1 text-[1.6rem] font-semibold tracking-wide">{PMS_REG_NO}</p>
               <p className="mt-3 text-[0.8125rem] text-white/90">Bank account for PMS dealings: State Bank of India</p>
-              <Link href="/client-bank-accounts" className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-white underline underline-offset-4">
+              <SmartLink href="/client-bank-accounts" className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-white underline underline-offset-4">
                 Client bank accounts <ArrowRight aria-hidden="true" className="size-3.5" />
-              </Link>
+              </SmartLink>
             </div>
           </div>
         </section>
@@ -83,14 +83,16 @@ export default function PmsPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-pop-group>
             {sub.map((p) => (
               <li key={p.href} data-pop>
-                <Link href={p.href} className="group card flex h-full flex-col p-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift">
+                <div className="group card relative flex h-full flex-col p-5 transition-[transform,box-shadow] duration-500 [--stretch-radius:1.125rem] hover:-translate-y-1 hover:shadow-lift">
                   <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-fe-blue-50 to-fe-blue-100 text-fe-blue transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                     <PageIcon icon={p.icon} className="size-5" />
                   </span>
-                  <span className="mt-4 text-[0.875rem] font-semibold leading-snug text-ink group-hover:text-fe-blue">{p.title}</span>
+                  <SmartLink href={p.href} className="stretched-link mt-4 text-[0.875rem] font-semibold leading-snug text-ink group-hover:text-fe-blue">
+                    {p.title}
+                  </SmartLink>
                   <span className="mt-1 flex-1 text-[0.78rem] leading-snug text-muted">{p.short}</span>
                   <ArrowRight aria-hidden="true" className="mt-3 size-4 text-fe-blue transition-transform group-hover:translate-x-1" />
-                </Link>
+                </div>
               </li>
             ))}
           </ul>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { ChevronRight } from "lucide-react";
 import { SplitText } from "@/components/motion/SplitText";
 import { VoxelVisual } from "@/components/three/LazyScenes";
@@ -44,9 +44,9 @@ export function PageHeader({
           <nav aria-label="Breadcrumb" className="mb-6 text-[0.8125rem]" data-reveal>
             <ol className="flex items-center gap-1.5 text-muted">
               <li>
-                <Link href="/" className="hover:text-fe-blue">
+                <SmartLink href="/" className="hover:text-fe-blue">
                   Home
-                </Link>
+                </SmartLink>
               </li>
               <li aria-hidden="true">
                 <ChevronRight className="size-3.5" />

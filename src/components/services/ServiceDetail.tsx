@@ -19,7 +19,7 @@ export const waysToTrade = [
     title: "Web Based",
     icon: Globe,
     text: "Trading/Investing via our website as the name suggests.",
-    cta: { label: "Start web trading", href: links.webTrade },
+    cta: { label: "Log in to web trading", href: links.webTrade },
   },
   {
     key: "b",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { AlertTriangle, CircleDashed, CircleDot, CircleCheckBig, Mail } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -81,9 +82,9 @@ export default function KycValidationPage() {
                         </li>
                       ))}
                     </ul>
-                    <a href={`mailto:${contact.emails.official}`} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-fe-blue">
+                    <SmartLink href={`mailto:${contact.emails.official}`} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-fe-blue">
                       <Mail aria-hidden="true" className="size-3.5" /> {contact.emails.official}
-                    </a>
+                    </SmartLink>
                   </>
                 ),
               },

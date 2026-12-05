@@ -54,9 +54,9 @@ export default function GrievanceRedressalPage() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[0.75rem] font-semibold text-muted">{c.label}</span>
-                    <a href={`mailto:${c.email}`} className="link break-all text-[0.8125rem] font-medium">
+                    <SmartLink href={`mailto:${c.email}`} className="link break-all text-[0.8125rem] font-medium">
                       {c.email}
-                    </a>
+                    </SmartLink>
                   </span>
                 </span>
                 <CopyButton value={c.email} label={`${c.label} complaint email`} />
@@ -87,7 +87,7 @@ export default function GrievanceRedressalPage() {
                   </li>
                 ))}
               </ol>
-              <LinkPills className="mt-5" items={[{ label: "Open NSE NICE Plus", href: links.nseNicePlus }]} />
+              <LinkPills className="mt-5" items={[{ label: "NSE NICE Plus", href: links.nseNicePlus }]} />
             </div>
             <div className="card p-6">
               <h3 className="text-[1rem] font-semibold">BSE grievance</h3>
@@ -111,7 +111,7 @@ export default function GrievanceRedressalPage() {
                   <>
                     SEBI’s centralised web-based complaints redress system. Please quote your service ticket or complaint reference number.
                     <span className="mt-3 block">
-                      <LinkPills items={[{ label: "SEBI SCORES", href: links.scores }, { label: "How SCORES works", href: "/sebi-scores" }]} />
+                      <LinkPills items={[{ label: "SEBI SCORES", href: links.scores }, { label: "SEBI SCORES", href: "/sebi-scores" }]} />
                     </span>
                   </>
                 ),

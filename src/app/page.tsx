@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight, ChartCandlestick, FileText, MessageCircle, Microscope, Phone, RefreshCw, UsersRound } from "lucide-react";
 import { HomeHero } from "@/components/home/HomeHero";
 import { PlatformTabs } from "@/components/home/PlatformTabs";
@@ -47,11 +46,11 @@ const faqs = [
     q: "How do I open a demat and trading account with FE Securities?",
     a: (
       <>
-        Visit{" "}
+        Visit ekyc.fesecurities.in (
         <SmartLink href={links.openAccount} className="link">
-          ekyc.fesecurities.in
+          Open an account
         </SmartLink>
-        , fill in the e-KYC form and complete the e-sign process. Keep scanned .jpg copies of your PAN card, cancelled cheque,
+        ), fill in the e-KYC form and complete the e-sign process. Keep scanned .jpg copies of your PAN card, cancelled cheque,
         signature and Aadhaar ready. Your mobile number must be linked to Aadhaar, and your PAN must be linked with Aadhaar.
       </>
     ),
@@ -82,13 +81,13 @@ const faqs = [
       <>
         Email {contact.emails.complaints.map((c) => c.email).join(", ")} for NSE, BSE and CDSL related matters. If you are not
         satisfied, use our{" "}
-        <Link href="/contact#escalation" className="link">
+        <SmartLink href="/contact#escalation" className="link">
           escalation matrix
-        </Link>
+        </SmartLink>
         , the exchange or depository, SEBI SCORES or SMART ODR. See{" "}
-        <Link href="/grievance-redressal" className="link">
-          grievance redressal
-        </Link>
+        <SmartLink href="/grievance-redressal" className="link">
+          Filing a complaint
+        </SmartLink>
         .
       </>
     ),
@@ -128,9 +127,9 @@ export default function HomePage() {
               About <span className="font-semibold text-fe-blue">us</span>
             </h2>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">{company.description}</p>
-            <Link href="/about" className="mt-4 inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
-              More about FE Securities <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+            <SmartLink href="/about" className="mt-4 inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
+              About us <ArrowRight aria-hidden="true" className="size-4" />
+            </SmartLink>
           </div>
         </div>
       </section>
@@ -180,9 +179,9 @@ export default function HomePage() {
             })}
           </div>
           <p className="mt-8 text-center" data-reveal>
-            <Link href="/about#why-us" className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
+            <SmartLink href="/about#why-us" className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
               See all nine reasons <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+            </SmartLink>
           </p>
         </div>
       </section>
@@ -200,18 +199,20 @@ export default function HomePage() {
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {services.map((s) => (
               <li key={s.id} data-reveal>
-                <Link
-                  href={s.id === "pms" ? "/pms" : `/services/${s.id}`}
-                  className="group card flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-fe-blue-200 hover:shadow-lift sm:p-5"
-                >
+                <div className="group card relative flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-500 [--stretch-radius:1.125rem] hover:-translate-y-1 hover:border-fe-blue-200 hover:shadow-lift sm:p-5">
                   <IconTile icon={s.icon} className="transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
-                  <span className="mt-4 text-[0.875rem] font-semibold leading-snug text-ink sm:text-[0.9375rem]">{s.title}</span>
+                  <SmartLink
+                    href={s.id === "pms" ? "/pms" : `/services/${s.id}`}
+                    className="stretched-link mt-4 text-[0.875rem] font-semibold leading-snug text-ink sm:text-[0.9375rem]"
+                  >
+                    {s.title}
+                  </SmartLink>
                   <span className="mt-1.5 flex-1 text-[0.78rem] leading-relaxed text-muted sm:text-[0.8125rem]">{s.short}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue">
+                  <span aria-hidden="true" className="mt-4 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue">
                     Know more
-                    <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -238,7 +239,7 @@ export default function HomePage() {
               </p>
               <ul className="mt-7 flex flex-wrap gap-3">
                 {[
-                  { label: "Start e-KYC", href: links.openAccount, icon: ArrowRight },
+                  { label: "Open an account", href: links.openAccount, icon: ArrowRight },
                   { label: "Account opening procedure", href: links.accountOpeningPdf, icon: FileText },
                   { label: "Re-KYC", href: links.reKyc, icon: RefreshCw },
                 ].map((b) => (
@@ -264,9 +265,9 @@ export default function HomePage() {
                   </div>
                 ))}
               </dl>
-              <Link href="/open-account" className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue">
-                Documents and income proof <ArrowRight aria-hidden="true" className="size-3.5" />
-              </Link>
+              <SmartLink href="/open-account" className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue">
+                Open an account <ArrowRight aria-hidden="true" className="size-3.5" />
+              </SmartLink>
             </div>
           </div>
         </div>
@@ -305,7 +306,7 @@ export default function HomePage() {
                   </ButtonLink>
                 </Magnetic>
                 <ButtonLink href={contact.whatsapp} variant="secondary" icon="none" className="w-full">
-                  <MessageCircle aria-hidden="true" className="size-4" /> Message on WhatsApp
+                  <MessageCircle aria-hidden="true" className="size-4" /> WhatsApp us
                 </ButtonLink>
               </div>
             </div>
@@ -316,10 +317,11 @@ export default function HomePage() {
                 {f.a}
               </AccordionItem>
             ))}
-            <p className="mt-5">
-              <Link href="/investor-information" className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
-                Investor information, charters and grievances <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
+            <p className="mt-5 text-[0.875rem] text-body">
+              Charters and grievances:{" "}
+              <SmartLink href="/investor-information" className="inline-flex items-center gap-1.5 font-semibold text-fe-blue hover:text-fe-blue-dark">
+                Investor Information <ArrowRight aria-hidden="true" className="size-4" />
+              </SmartLink>
             </p>
           </div>
         </div>

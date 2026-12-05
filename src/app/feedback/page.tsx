@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -33,24 +34,22 @@ export default function FeedbackPage() {
         <ul className="space-y-3">
           {[
             { icon: Mail, label: "Email", value: contact.emails.official, href: `mailto:${contact.emails.official}` },
-            { icon: Phone, label: "Phone", value: "011-23350670", href: "tel:01123350670" },
-            { icon: MessageCircle, label: "WhatsApp", value: contact.mobile, href: contact.whatsapp },
+            { icon: Phone, label: "Call", value: "011-23350670", href: "tel:01123350670" },
+            { icon: MessageCircle, label: "WhatsApp us on", value: contact.mobile, href: contact.whatsapp },
           ].map((c) => (
             <li key={c.label} data-reveal>
-              <a
+              <SmartLink
                 href={c.href}
-                {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group card flex items-center gap-4 p-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift"
               >
                 <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-fe-blue-50 to-fe-blue-100 text-fe-blue transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                   <c.icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                 </span>
                 <span>
-                  <span className="block text-[0.75rem] text-muted">{c.label}</span>
+                  <span className="block text-[0.75rem] text-muted">{c.label}</span>{" "}
                   <span className="num block text-[0.9375rem] font-semibold text-ink group-hover:text-fe-blue">{c.value}</span>
                 </span>
-                {c.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}
-              </a>
+              </SmartLink>
             </li>
           ))}
         </ul>

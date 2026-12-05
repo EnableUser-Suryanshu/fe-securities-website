@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { mainNav } from "@/lib/site";
 
 export default function NotFound() {
@@ -14,9 +14,9 @@ export default function NotFound() {
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
         {mainNav.map((n) => (
           <li key={n.href}>
-            <Link href={n.href} className="link font-medium">
+            <SmartLink href={n.href} className="link font-medium">
               {n.label}
-            </Link>
+            </SmartLink>
           </li>
         ))}
       </ul>

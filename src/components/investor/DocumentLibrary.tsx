@@ -120,20 +120,20 @@ export function DocumentLibrary({ documents, categories }: { documents: Investor
         >
         <ul ref={listRef} className="divide-y divide-line">
           {filtered.map((d) => (
-            <li key={d.href + d.title} data-flip-id={d.href + d.title}>
-              <SmartLink
-                href={d.href}
-                data-cursor="Open"
-                className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-3 px-4 py-3 transition-colors hover:bg-sky sm:grid-cols-[auto_1fr_11rem_4.5rem]"
-              >
-                <FileText aria-hidden="true" className="size-4 text-fe-blue" strokeWidth={1.75} />
-                <span className="text-[0.875rem] text-ink group-hover:text-fe-blue">{d.title}</span>
-                <span className="hidden text-[0.75rem] text-muted sm:block">{d.category}</span>
-                <span className="inline-flex items-center justify-end gap-1 rounded-full bg-mist px-2 py-0.5 text-[0.6875rem] font-semibold uppercase text-muted group-hover:bg-white group-hover:text-fe-blue">
-                  {d.type}
-                  <ArrowUpRight aria-hidden="true" className="size-3" />
-                </span>
+            <li
+              key={d.href + d.title}
+              data-flip-id={d.href + d.title}
+              className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-3 px-4 py-3 transition-colors [--stretch-offset:-3px] [--stretch-radius:0] hover:bg-sky sm:grid-cols-[auto_1fr_11rem_4.5rem]"
+            >
+              <FileText aria-hidden="true" className="size-4 text-fe-blue" strokeWidth={1.75} />
+              <SmartLink href={d.href} data-cursor="Open" className="stretched-link text-[0.875rem] text-ink group-hover:text-fe-blue">
+                {d.title}
               </SmartLink>
+              <span className="hidden text-[0.75rem] text-muted sm:block">{d.category}</span>
+              <span className="inline-flex items-center justify-end gap-1 rounded-full bg-mist px-2 py-0.5 text-[0.6875rem] font-semibold uppercase text-muted group-hover:bg-white group-hover:text-fe-blue">
+                {d.type}
+                <ArrowUpRight aria-hidden="true" className="size-3" />
+              </span>
             </li>
           ))}
         </ul>

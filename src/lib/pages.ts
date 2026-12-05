@@ -45,7 +45,7 @@ export const pages: PageInfo[] = [
   { href: "/news", title: "News & publications", short: "Client information and exchange circulars", group: "company", icon: "news" },
 
   // Products & services
-  { href: "/services", title: "All products & services", short: "Everything we offer, at a glance", group: "products", icon: "chart" },
+  { href: "/services", title: "Products & Services", short: "Everything we offer, at a glance", group: "products", icon: "chart" },
   { href: "/services/equities", title: "Trade / Invest in Equities", short: "Intraday, BTST or long-term investing on NSE and BSE", group: "products", icon: "chart" },
   { href: "/services/derivatives", title: "Trade in Equity Derivatives", short: "NSE Futures & Options segment", group: "products", icon: "derivatives" },
   { href: "/services/ipo", title: "IPO Applications", short: "Retail via UPI, HNI via ASBA", group: "products", icon: "ipo" },
@@ -58,7 +58,7 @@ export const pages: PageInfo[] = [
   { href: "/pms/investor-charter", title: "Investor charter (Annexure A)", short: "Investor charter for PMS", group: "pms", icon: "scale" },
   { href: "/pms/investor-complaints", title: "Investor complaints (Annexure B)", short: "Monthly PMS complaint data", group: "pms", icon: "calendar" },
   { href: "/pms/accredited-investors", title: "Accredited investors (Annexure D)", short: "Accredited investor framework", group: "pms", icon: "badge" },
-  { href: "/pms/fee-calculator", title: "Fee calculator", short: "See how fees affect a portfolio", group: "pms", icon: "percent" },
+  { href: "/pms/fee-calculator", title: "PMS fee calculator", short: "See how fees affect a portfolio", group: "pms", icon: "percent" },
 
   // Accounts & trading
   { href: "/open-account", title: "Open an account", short: "Online or offline, documents and charges", group: "accounts", icon: "user" },
@@ -67,7 +67,7 @@ export const pages: PageInfo[] = [
   { href: "/kyc-validation", title: "KYC validation", short: "Verify your email and mobile with your KRA", group: "accounts", icon: "id" },
 
   // Investors
-  { href: "/investor-information", title: "Investor information hub", short: "Everything for investors in one place", group: "investors", icon: "landmark" },
+  { href: "/investor-information", title: "Investor Information", short: "Everything for investors in one place", group: "investors", icon: "landmark" },
   { href: "/investor-charter", title: "Investor charter", short: "Stock broker and depository participant", group: "investors", icon: "scale" },
   { href: "/investor-complaints", title: "Investor complaints", short: "Monthly complaint data since 2023", group: "investors", icon: "calendar" },
   { href: "/grievance-redressal", title: "Filing a complaint", short: "Procedure and status of complaints", group: "investors", icon: "message" },

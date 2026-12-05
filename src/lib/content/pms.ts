@@ -31,7 +31,7 @@ export const pmsAtFes =
 export const pmsDocuments = {
   disclosure: [
     { title: "PMS Disclosure Documents", note: "Updated November 2025", href: `${WP}/2025/11/PMS-Disclosure-documents.pdf` },
-    { title: "PMS Disclosure Documents (copy linked from the main menu)", note: "November 2025", href: `${WP}/2025/11/PMS-Disclosure-documents-1.pdf` },
+    { title: "PMS Disclosure Document", note: "November 2025 (copy linked from the main menu)", href: `${WP}/2025/11/PMS-Disclosure-documents-1.pdf` },
     { title: "Disclosure Documents PMS", note: "June 2025", href: `${WP}/2025/06/Disclosure-Documents-PMS.pdf` },
   ],
   charter: { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: `${WP}/2025/06/Annexure-A-Investor-Charter-in-Respect-of-Portfolio-Management-Services.pdf` },

@@ -34,10 +34,10 @@ export default function FeeCalculatorPage() {
         ]}
       >
         <ButtonLink href={pmsDocuments.feeCalculator.href} variant="secondary">
-          Excel version
+          Download the Excel calculator
         </ButtonLink>
       </PageHeader>
-      <SubNav group="pms" label="PMS pages" labels={{ "/pms": "Overview" }} />
+      <SubNav group="pms" label="PMS pages" />
       <section aria-label="Fee calculator" className="container-fe py-12 sm:py-16">
         <FeeCalculator />
       </section>

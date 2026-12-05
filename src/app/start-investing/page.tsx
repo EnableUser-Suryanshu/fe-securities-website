@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { linkName } from "@/lib/link-names";
 import { Apple, Phone } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -37,9 +39,9 @@ export default function StartInvestingPage() {
           { label: "Phone", value: "Call & trade" },
         ]}
       >
-        <ButtonLink href={links.webTrade}>Launch web trading</ButtonLink>
+        <ButtonLink href={links.webTrade}>Log in to web trading</ButtonLink>
         <ButtonLink href="/open-account" variant="secondary" icon="arrow">
-          Open an account first
+          Open an account
         </ButtonLink>
       </PageHeader>
       <SubNav group="accounts" label="Account pages" />
@@ -59,15 +61,17 @@ export default function StartInvestingPage() {
               Whether you are an android user or an iOS user, we have an app for both platforms for placing your orders with us.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={links.iosApp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink transition-transform hover:-translate-y-0.5">
+              <a href={links.iosApp} target="_blank" rel="noopener noreferrer"
+              aria-label={`${linkName(links.iosApp)} (opens in a new tab)`} className="flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink transition-transform hover:-translate-y-0.5">
                 <Apple aria-hidden="true" className="size-5" />
                 <span className="text-left text-[0.6875rem] leading-tight">
-                  Download on the
+                  Download on the{" "}
                   <span className="block text-[0.9375rem] font-semibold">App Store</span>
                 </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a href={links.androidApp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink transition-transform hover:-translate-y-0.5">
+              <a href={links.androidApp} target="_blank" rel="noopener noreferrer"
+              aria-label={`${linkName(links.androidApp)} (opens in a new tab)`} className="flex items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 text-ink transition-transform hover:-translate-y-0.5">
                 <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
                   <path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z" />
                   <path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2l-3.9-2.4Z" />
@@ -75,7 +79,7 @@ export default function StartInvestingPage() {
                   <path fill="#EA4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0L13.4 12Z" />
                 </svg>
                 <span className="text-left text-[0.6875rem] leading-tight">
-                  Get it on
+                  Get it on{" "}
                   <span className="block text-[0.9375rem] font-semibold">Google Play</span>
                 </span>
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -90,9 +94,9 @@ export default function StartInvestingPage() {
             <ul className="num mt-5 grid grid-cols-2 gap-2">
               {[...contact.landlines, contact.mobile].map((n) => (
                 <li key={n}>
-                  <a href={`tel:${n.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 rounded-xl bg-sky px-3.5 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-fe-blue hover:text-white">
+                  <SmartLink href={`tel:${n.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 rounded-xl bg-sky px-3.5 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-fe-blue hover:text-white">
                     <Phone aria-hidden="true" className="size-4" /> {n}
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>

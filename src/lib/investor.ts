@@ -22,9 +22,9 @@ export const docCategories: DocCategory[] = [
 /** Every document and link listed on the original “Links”, footer and PMS pages. */
 export const documents: InvestorDoc[] = [
   // Investor charter & rights
-  { title: "Investor Charter: Stock Brokers & Depository Participant", href: links.investorCharterPage, category: "Investor Charter & Rights", type: "Page" },
+  { title: "Investor Charter (Stock Brokers & Depository Participants)", href: links.investorCharterPage, category: "Investor Charter & Rights", type: "Page" },
   { title: "Annexure A: Investor Charter (Stock Brokers)", href: `${WP}/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf`, category: "Investor Charter & Rights", type: "PDF" },
-  { title: "Investor Charter: Portfolio Management Services", href: links.pmsCharter, category: "Investor Charter & Rights", type: "PDF" },
+  { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: links.pmsCharter, category: "Investor Charter & Rights", type: "PDF" },
   { title: "Rights and Obligations of Beneficial Owner and Depository Participant", href: `${WP}/2026/05/RIGHT-AND-OBLIGATION-FORM.pdf`, category: "Investor Charter & Rights", type: "PDF" },
   { title: "Client Registration Documents in Vernacular Languages (NSE)", href: "https://www.nseindia.com/trade/members-client-registration-documents", category: "Investor Charter & Rights", type: "Portal" },
   { title: "Code of Conduct for Depositories", href: "https://www.wealthdiscovery.in/static/codeofconductfordepositories.pdf", category: "Investor Charter & Rights", type: "PDF" },
@@ -50,7 +50,7 @@ export const documents: InvestorDoc[] = [
   // Disclosures
   { title: "Risk Disclosures on Derivatives", href: links.riskDerivativesPdf, category: "Disclosures", type: "PDF" },
   { title: "PMS Disclosure Document", href: links.pmsDisclosure, category: "Disclosures", type: "PDF" },
-  { title: "Annexure D: Accredited Investor Framework (PMS)", href: links.pmsAccredited, category: "Disclosures", type: "PDF" },
+  { title: "Annexure D – Accredited Investor Framework", href: links.pmsAccredited, category: "Disclosures", type: "PDF" },
   { title: "Attention Investors", href: `${WP}/2021/12/Attention-Investors-1.pdf`, category: "Disclosures", type: "PDF" },
   { title: "SEBI Circular: Flashing a Link to SCORES on Demat Dashboards", href: `${WP}/2020/09/SEBI-CIRCULAR-26032018.pdf`, category: "Disclosures", type: "PDF" },
   { title: "SEBI Guidelines: Arbitration Mechanism", href: `${WP}/2020/09/Arbitration-Mechanism-in-Stock-Mkt..pdf`, category: "Disclosures", type: "PDF" },
@@ -59,7 +59,7 @@ export const documents: InvestorDoc[] = [
   { title: "Disclosure", href: links.disclosurePage, category: "Disclosures", type: "Page" },
 
   // Forms & KYC
-  { title: "Procedure for Account Opening", href: links.accountOpeningPdf, category: "Forms & KYC", type: "PDF" },
+  { title: "Account opening procedure", href: links.accountOpeningPdf, category: "Forms & KYC", type: "PDF" },
   { title: "KRA Form, Individual (CVL)", href: `${WP}/2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "KRA Form, Corporate & HUF (CVL)", href: `${WP}/2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "Central KYC Form, Individual", href: `${WP}/2020/11/INDIVIDUAL-1.zip`, category: "Forms & KYC", type: "ZIP" },

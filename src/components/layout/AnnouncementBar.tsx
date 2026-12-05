@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 
 /** Short forms of the official “Attention investors” notices; full text is in the footer. */
 const messages = [
-  { text: "Pay 20% upfront margin of the transaction value to trade in the cash market segment.", cta: "Read notices", href: "/notices" },
-  { text: "KYC is a one-time exercise while dealing in securities markets.", cta: "Verify your KYC", href: "/kyc-validation" },
-  { text: "Update your mobile number with your Depository Participant to receive CDSL alerts the same day.", cta: "Learn more", href: "/notices" },
-  { text: "No need to issue cheques while subscribing to an IPO.", cta: "Apply for an IPO", href: "/services/ipo" },
+  { text: "Pay 20% upfront margin of the transaction value to trade in the cash market segment.", cta: "Notices", href: "/notices" },
+  { text: "KYC is a one-time exercise while dealing in securities markets.", cta: "KYC validation", href: "/kyc-validation" },
+  { text: "Update your mobile number with your Depository Participant to receive CDSL alerts the same day.", cta: "Notices", href: "/notices" },
+  { text: "No need to issue cheques while subscribing to an IPO.", cta: "IPO Applications", href: "/services/ipo" },
   { text: "Open your demat and trading account online with e-KYC.", cta: "Open an account", href: links.openAccount },
 ];
 

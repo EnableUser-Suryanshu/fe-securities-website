@@ -80,6 +80,23 @@ body {
   border-radius: 6px;
 }
 
+/*
+ * Card links: the <a> wraps only the card's title (so its accessible name is the title and nothing more),
+ * and this overlay makes the whole card clickable. The card needs `position: relative`.
+ */
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--stretch-radius, 1rem);
+}
+.stretched-link:focus-visible { outline: none; }
+.stretched-link:focus-visible::after {
+  outline: 2px solid var(--color-fe-blue);
+  outline-offset: var(--stretch-offset, 2px);
+}
+
 /* Smooth scrolling (Lenis) */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

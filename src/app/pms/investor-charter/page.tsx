@@ -25,10 +25,10 @@ export default function PmsCharterPage() {
         facts={[{ label: "PMS Reg. No.", value: <span className="num">{PMS_REG_NO}</span> }]}
       >
         <ButtonLink href="/investor-charter" variant="secondary" icon="arrow">
-          Broker & DP investor charter
+          Investor charter
         </ButtonLink>
       </PageHeader>
-      <SubNav group="pms" label="PMS pages" labels={{ "/pms": "Overview" }} />
+      <SubNav group="pms" label="PMS pages" />
       <section aria-label="Document" className="container-fe py-12 sm:py-16">
         <div className="mx-auto max-w-md" data-reveal>
           <DocumentCard title={pmsDocuments.charter.title} href={pmsDocuments.charter.href} />

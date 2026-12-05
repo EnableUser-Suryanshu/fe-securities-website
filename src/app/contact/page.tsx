@@ -48,7 +48,7 @@ export default function ContactPage() {
         facts={[
           { label: "Right now", value: <OfficeStatus /> },
           { label: "Office hours", value: "Mon – Sat, 9 AM – 6 PM" },
-          { label: "Call & trade", value: <a href="tel:01123350670" className="num inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">011-23350670</a> },
+          { label: "Call & trade", value: <SmartLink href="tel:01123350670" className="num inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">011-23350670</SmartLink> },
         ]}
       >
         <ButtonLink href="#inquiry" icon="arrow">
@@ -71,44 +71,44 @@ export default function ContactPage() {
               {contact.address.city} {contact.address.pin}
             </address>
             <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block font-medium">
-              Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+              Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </Card>
           <Card icon={Phone} title="Call & trade">
             <ul className="num space-y-0.5">
               {contact.landlines.map((n) => (
                 <li key={n}>
-                  <a href={telHref(n)} className="inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">
+                  <SmartLink href={telHref(n)} className="inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">
                     {n}
-                  </a>
+                  </SmartLink>
                 </li>
               ))}
             </ul>
           </Card>
           <Card icon={MessageCircle} title="Mobile & WhatsApp">
             <span className="flex items-center justify-between gap-2">
-              <a href={contact.mobileHref} className="num font-medium text-ink hover:text-fe-blue">
+              <SmartLink href={contact.mobileHref} className="num font-medium text-ink hover:text-fe-blue">
                 {contact.mobile}
-              </a>
+              </SmartLink>
               <CopyButton value="+919910334461" label="mobile number" />
             </span>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-block font-medium">
-              Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <SmartLink href={contact.whatsapp} className="link mt-2 inline-block font-medium">
+              WhatsApp us
+            </SmartLink>
           </Card>
           <Card icon={Mail} title="Email">
             <span className="block text-[0.75rem] text-muted">Official queries</span>
             <span className="flex items-center justify-between gap-2">
-              <a href={`mailto:${contact.emails.official}`} className="link">
+              <SmartLink href={`mailto:${contact.emails.official}`} className="link">
                 {contact.emails.official}
-              </a>
+              </SmartLink>
               <CopyButton value={contact.emails.official} label="official email address" />
             </span>
             <span className="mt-2 block text-[0.75rem] text-muted">General queries</span>
             <span className="flex items-center justify-between gap-2">
-              <a href={`mailto:${contact.emails.general}`} className="link">
+              <SmartLink href={`mailto:${contact.emails.general}`} className="link">
                 {contact.emails.general}
-              </a>
+              </SmartLink>
               <CopyButton value={contact.emails.general} label="general email address" />
             </span>
           </Card>
@@ -139,9 +139,9 @@ export default function ContactPage() {
               <ul className="mt-2 space-y-1 text-[0.8125rem]">
                 {contact.emails.complaints.map((c) => (
                   <li key={c.email} className="flex flex-wrap justify-between gap-x-3">
-                    <a href={`mailto:${c.email}`} className="link">
+                    <SmartLink href={`mailto:${c.email}`} className="link">
                       {c.email}
-                    </a>
+                    </SmartLink>
                     <span className="text-muted">{c.label}</span>
                   </li>
                 ))}
@@ -154,9 +154,9 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-body">
                   Email{" "}
-                  <a href={`mailto:${contact.emails.stopTrade}`} className="link">
+                  <SmartLink href={`mailto:${contact.emails.stopTrade}`} className="link">
                     {contact.emails.stopTrade}
-                  </a>{" "}
+                  </SmartLink>{" "}
                   or SMS{" "}
                   <a href="sms:+919910334461" className="link num">
                     9910334461
@@ -201,12 +201,12 @@ export default function ContactPage() {
                 <h3 className="mt-4 text-[1.0625rem] font-semibold">{e.name}</h3>
                 <p className="mt-0.5 flex-1 text-[0.8125rem] text-muted">{e.title}</p>
                 <div className="mt-4 space-y-1 border-t border-line pt-3 text-[0.8125rem]">
-                  <a href={telHref(e.phone)} className="num flex items-center gap-2 text-ink hover:text-fe-blue">
+                  <SmartLink href={telHref(e.phone)} className="num flex items-center gap-2 text-ink hover:text-fe-blue">
                     <Phone aria-hidden="true" className="size-3.5 text-fe-blue" /> {e.phone}
-                  </a>
-                  <a href={`mailto:${e.email}`} className="flex items-center gap-2 break-all text-ink hover:text-fe-blue">
+                  </SmartLink>
+                  <SmartLink href={`mailto:${e.email}`} className="flex items-center gap-2 break-all text-ink hover:text-fe-blue">
                     <Mail aria-hidden="true" className="size-3.5 shrink-0 text-fe-blue" /> {e.email}
-                  </a>
+                  </SmartLink>
                 </div>
               </li>
             ))}

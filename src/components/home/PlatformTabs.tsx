@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { linkName } from "@/lib/link-names";
 import { Apple, ArrowUpRight, Globe, Monitor, Phone, Smartphone } from "lucide-react";
 import { PhoneVisual } from "@/components/three/LazyScenes";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
@@ -53,11 +54,12 @@ export function PlatformTabs() {
               href={links.iosApp}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${linkName(links.iosApp)} (opens in a new tab)`}
               className="flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-white transition-colors hover:bg-fe-blue-dark"
             >
               <Apple aria-hidden="true" className="size-4" />
               <span className="text-left text-[0.625rem] leading-tight">
-                Download on the
+                Download on the{" "}
                 <span className="block text-[0.8125rem] font-semibold">App Store</span>
               </span>
               <span className="sr-only"> (opens in a new tab)</span>
@@ -66,6 +68,7 @@ export function PlatformTabs() {
               href={links.androidApp}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${linkName(links.androidApp)} (opens in a new tab)`}
               className="flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-white transition-colors hover:bg-fe-blue-dark"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">
@@ -75,7 +78,7 @@ export function PlatformTabs() {
                 <path fill="#EA4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0L13.4 12Z" />
               </svg>
               <span className="text-left text-[0.625rem] leading-tight">
-                Get it on
+                Get it on{" "}
                 <span className="block text-[0.8125rem] font-semibold">Google Play</span>
               </span>
               <span className="sr-only"> (opens in a new tab)</span>

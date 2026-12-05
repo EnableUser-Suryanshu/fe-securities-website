@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { Landmark, Mail, Phone, Vault } from "lucide-react";
 import Image from "next/image";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -193,14 +194,14 @@ function DpCharter() {
               <p className="text-[0.75rem] font-semibold uppercase tracking-wide text-muted">{h.name} investor helpline</p>
               <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                 {h.phones.map((ph) => (
-                  <a key={ph} href={`tel:${ph.replace(/\s/g, "")}`} className="num inline-flex items-center gap-1.5 font-semibold text-ink hover:text-fe-blue">
+                  <SmartLink key={ph} href={`tel:${ph.replace(/\s/g, "")}`} className="num inline-flex items-center gap-1.5 font-semibold text-ink hover:text-fe-blue">
                     <Phone aria-hidden="true" className="size-4 text-fe-blue" /> {ph}
-                  </a>
+                  </SmartLink>
                 ))}
               </p>
-              <a href={`mailto:${h.email}`} className="mt-1.5 inline-flex items-center gap-1.5 text-[0.8125rem] text-fe-blue hover:underline">
+              <SmartLink href={`mailto:${h.email}`} className="mt-1.5 inline-flex items-center gap-1.5 text-[0.8125rem] text-fe-blue hover:underline">
                 <Mail aria-hidden="true" className="size-4" /> {h.email}
-              </a>
+              </SmartLink>
             </div>
           ))}
           <a
@@ -262,10 +263,10 @@ export default function InvestorCharterPage() {
         ]}
       >
         <ButtonLink href="/grievance-redressal" icon="arrow">
-          File a complaint
+          Filing a complaint
         </ButtonLink>
         <ButtonLink href="/documents/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf" variant="secondary">
-          Annexure A (PDF)
+          Annexure A: Investor Charter (Stock Brokers)
         </ButtonLink>
       </PageHeader>
       <SubNav group="investors" label="Investor pages" />

@@ -184,7 +184,7 @@ export function InvestorNoticesDialog() {
 
         <footer className="flex flex-col-reverse items-stretch gap-3 border-t border-line bg-mist px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <Link href="/advisory" onClick={close} className="text-center text-[0.8125rem] font-semibold text-fe-blue hover:text-fe-blue-dark sm:text-left">
-            Advisory for investors and notices
+            Advisory for investors
           </Link>
           <button
             type="button"

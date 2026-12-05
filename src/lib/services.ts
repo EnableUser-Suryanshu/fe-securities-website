@@ -38,7 +38,7 @@ export const services: Service[] = [
     ],
     highlights: ["NSE F&O (SCM) member since 2006", "Income proof required to activate F&O"],
     links: [
-      { label: "Start trading", href: "#platforms" },
+      { label: "Start investing", href: "#platforms" },
       { label: "Risk disclosures on derivatives", href: links.riskDerivativesPdf },
     ],
   },
@@ -88,7 +88,7 @@ export const services: Service[] = [
       { label: "Disclosure Document", href: links.pmsDisclosure },
       { label: "Investor Charter", href: links.pmsCharter },
       { label: "Investor Complaints", href: links.pmsComplaints },
-      { label: "Accredited Investors", href: links.pmsAccredited },
+      { label: "Annexure D – Accredited Investor Framework", href: links.pmsAccredited },
       { label: "Fee Calculator", href: links.pmsFeeCalculator },
     ],
   },
@@ -102,7 +102,7 @@ export const services: Service[] = [
       "We have been a depository Participant with CDSL since 2016 and provide services linked to our depository to all our clients such as dematerialization of securities or maintaining a record of all securities etc. If you want to avail of these services in any way please drop us an email at fes@fesecurities.in.",
     ],
     highlights: ["CDSL DP registration IN-DP-273-2016", "DP ID 12046900", "Dematerialisation & safekeeping"],
-    links: [{ label: "Email the DP desk", href: "mailto:fes@fesecurities.in" }],
+    links: [{ label: "Email fes@fesecurities.in", href: "mailto:fes@fesecurities.in" }],
   },
 ];
 

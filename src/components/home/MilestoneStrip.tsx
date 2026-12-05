@@ -10,7 +10,7 @@ export function MilestoneStrip({ items }: { items: StripItem[] }) {
         <li key={m.year + m.title} className="flex w-[17rem] shrink-0 items-center gap-4 rounded-2xl border border-line bg-white px-4 py-4 shadow-card">
           <span className="relative grid size-16 shrink-0 place-items-center">
             <Laurel className="absolute inset-0 size-full" />
-            <span className="num relative text-[0.875rem] font-bold text-[#8a6d22]">{m.year}</span>
+            <span className="num relative text-[0.875rem] font-bold text-[#6e5512]">{m.year}</span>
           </span>
           <span className="min-w-0">
             <span className="block text-[0.875rem] font-semibold leading-snug text-ink">{m.title}</span>

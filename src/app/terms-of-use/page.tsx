@@ -41,7 +41,7 @@ export default function TermsOfUsePage() {
             <LinkPills
               className="mt-3"
               items={[
-                { label: "Terms & Conditions Policy", href: links.termsPolicyPdf },
+                { label: "Terms and Conditions Policy", href: links.termsPolicyPdf },
                 { label: "Risk disclosures on derivatives", href: links.riskDerivativesPdf },
               ]}
             />

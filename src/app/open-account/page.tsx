@@ -50,9 +50,9 @@ export default function OpenAccountPage() {
         visual="idcard"
         facts={accountOpening.charges.map((c) => ({ label: c.label, value: c.value }))}
       >
-        <ButtonLink href={links.openAccount}>Open online with e-KYC</ButtonLink>
+        <ButtonLink href={links.openAccount}>Open an account</ButtonLink>
         <ButtonLink href={links.accountOpeningPdf} variant="secondary">
-          Procedure (PDF)
+          Account opening procedure
         </ButtonLink>
       </PageHeader>
       <SubNav group="accounts" label="Account pages" />
@@ -78,11 +78,11 @@ export default function OpenAccountPage() {
                           title: "Complete e-KYC and e-sign",
                           text: (
                             <>
-                              Visit{" "}
-                              <a href={links.openAccount} target="_blank" rel="noopener noreferrer" className="link">
-                                ekyc.fesecurities.in<span className="sr-only"> (opens in a new tab)</span>
-                              </a>
-                              , follow the on-screen instructions and complete the e-sign.
+                              Visit ekyc.fesecurities.in (
+                              <SmartLink href={links.openAccount} className="link">
+                                Open an account
+                              </SmartLink>
+                              ), follow the on-screen instructions and complete the e-sign.
                             </>
                           ),
                         },
@@ -177,15 +177,15 @@ export default function OpenAccountPage() {
           <div className="space-y-4">
             <div className="rounded-3xl bg-gradient-to-br from-fe-blue to-fe-blue-dark p-6 text-white" data-reveal>
               <p className="text-[0.8125rem] text-white/90">New account opening desk</p>
-              <a href="tel:01123350670" className="num mt-1 flex items-center gap-2 text-[1.3rem] font-semibold">
-                <Phone aria-hidden="true" className="size-5" /> 011 23350670
-              </a>
-              <a href={contact.mobileHref} className="num mt-1 flex items-center gap-2 text-[1.1rem] font-medium text-white/90">
-                <Phone aria-hidden="true" className="size-4" /> 9910334461
-              </a>
-              <a href={`mailto:${contact.emails.official}`} className="mt-3 flex items-center gap-2 text-[0.875rem] text-white/90 underline underline-offset-4">
+              <SmartLink href="tel:01123350670" className="num mt-1 flex items-center gap-2 text-[1.3rem] font-semibold">
+                <Phone aria-hidden="true" className="size-5" /> 011-23350670
+              </SmartLink>
+              <SmartLink href={contact.mobileHref} className="num mt-1 flex items-center gap-2 text-[1.1rem] font-medium text-white/90">
+                <Phone aria-hidden="true" className="size-4" /> {contact.mobile}
+              </SmartLink>
+              <SmartLink href={`mailto:${contact.emails.official}`} className="mt-3 flex items-center gap-2 text-[0.875rem] text-white/90 underline underline-offset-4">
                 <Mail aria-hidden="true" className="size-4" /> {contact.emails.official}
-              </a>
+              </SmartLink>
             </div>
             <div className="card p-6" data-reveal>
               <p className="font-semibold text-ink">Already a client?</p>
@@ -193,8 +193,8 @@ export default function OpenAccountPage() {
                 {[
                   { label: "Re-KYC", href: links.reKyc },
                   { label: "Account closure", href: links.closure },
-                  { label: "Verify your KYC with your KRA", href: "/kyc-validation" },
-                  { label: "Forms and downloads", href: "/links" },
+                  { label: "KYC validation", href: "/kyc-validation" },
+                  { label: "Links & downloads", href: "/links" },
                 ].map((l) => (
                   <li key={l.label}>
                     <SmartLink href={l.href} className="link font-medium">

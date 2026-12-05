@@ -31,7 +31,7 @@ export default function PmsComplaintsPage() {
           { label: "First report", value: "March 2025" },
         ]}
       />
-      <SubNav group="pms" label="PMS pages" labels={{ "/pms": "Overview" }} />
+      <SubNav group="pms" label="PMS pages" />
       <div className="container-fe grid grid-cols-[minmax(0,1fr)] gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Block id="calendar" title="Every report," accent="month by month">
           <div className="card p-5 sm:p-7">

@@ -92,11 +92,11 @@ export function HomeHero() {
           <div className="mt-7 flex flex-wrap items-center gap-3" data-reveal>
             <Magnetic>
               <ButtonLink href={links.openAccount} icon="none" className="min-h-12 px-7">
-                Open a demat account
+                Open an account
               </ButtonLink>
             </Magnetic>
             <ButtonLink href="/services" variant="secondary" icon="arrow" className="min-h-12">
-              Explore services
+              Products &amp; Services
             </ButtonLink>
           </div>
           <p className="mt-3 text-[0.75rem] text-muted" data-reveal>
@@ -106,9 +106,9 @@ export function HomeHero() {
           <ul className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" data-pop-group>
             <li data-pop className="relative grid size-16 place-items-center">
               <Laurel className="absolute inset-0 size-full" />
-              <span className="num relative text-center text-[0.8125rem] font-bold leading-none text-[#9a7a2c]">
+              <span className="num relative text-center text-[0.8125rem] font-bold leading-none text-[#6e5512]">
                 1995
-                <span className="block text-[0.5rem] font-medium uppercase tracking-wider">Est.</span>
+                <span className="block text-[0.5625rem] font-semibold uppercase tracking-wider">Est.</span>
               </span>
             </li>
             {badges.map((b) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { usePathname } from "next/navigation";
 import { pagesIn, type PageGroup } from "@/lib/pages";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export function SubNav({ group, label, labels }: { group: PageGroup; label: stri
           const active = pathname === p.href;
           return (
             <li key={p.href} className="shrink-0">
-              <Link
+              <SmartLink
                 href={p.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
@@ -38,7 +38,7 @@ export function SubNav({ group, label, labels }: { group: PageGroup; label: stri
               >
                 <PageIcon icon={p.icon} className="size-3.5" />
                 {labels?.[p.href] ?? p.title}
-              </Link>
+              </SmartLink>
             </li>
           );
         })}

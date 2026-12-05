@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
@@ -21,6 +20,7 @@ import { PageAnimations } from "@/components/motion/PageAnimations";
 import { ButtonLink } from "@/components/ui/Button";
 import { AccordionItem } from "@/components/ui/Accordion";
 import { SmartLink } from "@/components/ui/SmartLink";
+import { linkName } from "@/lib/link-names";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tabs } from "@/components/ui/Tabs";
@@ -60,12 +60,12 @@ function Panel({ title, intro, href, children }: { title: string; intro?: React.
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="text-[1.25rem] font-semibold sm:text-[1.4rem]">{title}</h3>
         {href && (
-          <Link
+          <SmartLink
             href={href}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-fe-blue-50 px-3.5 py-1.5 text-[0.78rem] font-semibold text-fe-blue transition-colors hover:bg-fe-blue hover:text-white"
           >
-            Open full page <ArrowRight aria-hidden="true" className="size-3.5" />
-          </Link>
+            {linkName(href) ?? title} <ArrowRight aria-hidden="true" className="size-3.5" />
+          </SmartLink>
         )}
       </div>
       {intro && <div className="mt-2 max-w-3xl text-[0.875rem] leading-relaxed text-body">{intro}</div>}
@@ -125,17 +125,17 @@ const quick = [
       <ul className="space-y-0.5">
         {contact.emails.complaints.map((c) => (
           <li key={c.email}>
-            <a href={`mailto:${c.email}`} className="link inline-block break-all py-1 text-[0.78rem]">
+            <SmartLink href={`mailto:${c.email}`} className="link inline-block break-all py-1 text-[0.78rem]">
               {c.email}
-            </a>
+            </SmartLink>
           </li>
         ))}
       </ul>
     ),
   },
-  { icon: Siren, title: "Escalation matrix", body: "Four levels, up to our CEO.", href: "/contact#escalation", cta: "View levels" },
-  { icon: Landmark, title: "SEBI SCORES", body: "SEBI’s centralised complaints redress system.", href: links.scores, cta: "Open SCORES" },
-  { icon: Scale, title: "SMART ODR", body: "Online conciliation and arbitration.", href: links.odr, cta: "Open SMART ODR" },
+  { icon: Siren, title: "Escalation matrix", body: "Four levels, up to our CEO.", href: "/contact#escalation", cta: "Escalation matrix" },
+  { icon: Landmark, title: "SEBI SCORES", body: "SEBI’s centralised complaints redress system.", href: links.scores, cta: "SEBI SCORES" },
+  { icon: Scale, title: "SMART ODR", body: "Online conciliation and arbitration.", href: links.odr, cta: "SMART ODR portal" },
 ];
 
 export default function InvestorInformationPage() {
@@ -271,9 +271,9 @@ export default function InvestorInformationPage() {
                               <div key={c.email} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
                                 <dt className="text-body">{c.label}</dt>
                                 <dd>
-                                  <a href={`mailto:${c.email}`} className="link">
+                                  <SmartLink href={`mailto:${c.email}`} className="link">
                                     {c.email}
-                                  </a>
+                                  </SmartLink>
                                 </dd>
                               </div>
                             ))}
@@ -402,7 +402,7 @@ export default function InvestorInformationPage() {
                       </div>
                       <p className="mt-5">
                         <SmartLink href={links.investorCharterPage} className="link text-[0.875rem] font-medium">
-                          Read the full investor charter
+                          Investor charter
                         </SmartLink>
                       </p>
                     </Panel>
@@ -466,9 +466,9 @@ export default function InvestorInformationPage() {
                           </p>
                           <p>
                             <span className="font-semibold text-ink">If your details are incorrect,</span> email{" "}
-                            <a href={`mailto:${contact.emails.official}`} className="link">
+                            <SmartLink href={`mailto:${contact.emails.official}`} className="link">
                               {contact.emails.official}
-                            </a>{" "}
+                            </SmartLink>{" "}
                             a duly filled and signed KRA form with photo, and self-attested copies of your PAN and Aadhaar. We will update your
                             KRA record, after which you will receive an SMS and email to validate (check your spam folder). Records and trading
                             access are updated within 5 to 7 working days of validation.
@@ -532,9 +532,9 @@ export default function InvestorInformationPage() {
                       <Panel title="Voluntary freezing of your trading account">
                         <p className="-mt-3 text-[0.875rem] leading-relaxed text-body">
                           To freeze or unfreeze your trading account, email{" "}
-                          <a href={`mailto:${contact.emails.stopTrade}`} className="link">
+                          <SmartLink href={`mailto:${contact.emails.stopTrade}`} className="link">
                             {contact.emails.stopTrade}
-                          </a>{" "}
+                          </SmartLink>{" "}
                           or send an SMS to{" "}
                           <a href="sms:+919910334461" className="link num">
                             9910334461
@@ -544,8 +544,8 @@ export default function InvestorInformationPage() {
                         <div className="mt-5">
                           <PortalLinks
                             items={[
-                              { label: "Freezing policy (PDF)", href: links.freezingPolicyPdf },
-                              { label: "Request for freezing (PDF)", href: links.freezingRequestPdf },
+                              { label: "Policy for Voluntary Freezing of Clients’ Online Access", href: links.freezingPolicyPdf },
+                              { label: "Request for Freezing", href: links.freezingRequestPdf },
                             ]}
                           />
                         </div>
@@ -584,7 +584,7 @@ export default function InvestorInformationPage() {
                             ))}
                           </div>
                           <SmartLink href={links.disclaimerPage} className="link mt-3 inline-block font-medium">
-                            Full disclaimer
+                            Disclaimer
                           </SmartLink>
                         </div>
                         <div>
@@ -604,13 +604,13 @@ export default function InvestorInformationPage() {
           </div>
           <p className="mt-8 text-center text-[0.875rem] text-muted" data-reveal>
             Can’t find something?{" "}
-            <Link href="/contact" className="link font-medium">
+            <SmartLink href="/contact" className="link font-medium">
               Contact us
-            </Link>{" "}
+            </SmartLink>{" "}
             or email{" "}
-            <a href={`mailto:${contact.emails.official}`} className="link font-medium">
+            <SmartLink href={`mailto:${contact.emails.official}`} className="link font-medium">
               {contact.emails.official}
-            </a>
+            </SmartLink>
             .
           </p>
         </div>

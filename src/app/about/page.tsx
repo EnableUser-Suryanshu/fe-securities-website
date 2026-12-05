@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import { Building2, Check, Eye, Mail, Phone, Target } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageAnimations } from "@/components/motion/PageAnimations";
@@ -158,12 +158,12 @@ export default function AboutPage() {
                   <p className="mt-4 flex-1 text-[0.875rem] leading-relaxed text-body">{p.bio}</p>
                   {p.phone && (
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4 text-[0.8125rem]">
-                    <a href={telHref(p.phone)} className="num inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-ink hover:text-fe-blue">
+                    <SmartLink href={telHref(p.phone)} className="num inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-ink hover:text-fe-blue">
                       <Phone aria-hidden="true" className="size-3.5 text-fe-blue" /> {p.phone}
-                    </a>
-                    <a href={`mailto:${p.email}`} className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-ink hover:text-fe-blue">
+                    </SmartLink>
+                    <SmartLink href={`mailto:${p.email}`} className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-ink hover:text-fe-blue">
                       <Mail aria-hidden="true" className="size-3.5 text-fe-blue" /> {p.email}
-                    </a>
+                    </SmartLink>
                   </div>
                   )}
                 </Tilt>
@@ -306,9 +306,9 @@ export default function AboutPage() {
                             <td>{p.role === "Designated Director & CEO" ? "Designated Director" : p.role}</td>
                             <td className="num">{p.phone.replace(/-/g, "")}</td>
                             <td>
-                              <a href={`mailto:${p.email}`} className="link">
+                              <SmartLink href={`mailto:${p.email}`} className="link">
                                 {p.email}
-                              </a>
+                              </SmartLink>
                             </td>
                           </tr>
                         ))}
@@ -357,12 +357,12 @@ export default function AboutPage() {
               ]}
             />
             <p className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.875rem]" data-reveal>
-              <Link href="/investor-information" className="link font-medium">
+              <SmartLink href="/investor-information" className="link font-medium">
                 Investor information
-              </Link>
-              <a href={links.investorCharterPage} target="_blank" rel="noopener noreferrer" className="link font-medium">
-                Investor charter<span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </SmartLink>
+              <SmartLink href={links.investorCharterPage} className="link font-medium">
+                Investor charter
+              </SmartLink>
             </p>
           </div>
         </div>

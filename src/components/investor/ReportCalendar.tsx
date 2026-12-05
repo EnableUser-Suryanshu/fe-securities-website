@@ -1,5 +1,6 @@
 import type { MonthlyReport } from "@/lib/investor";
 import { cn } from "@/lib/utils";
+import { linkName } from "@/lib/link-names";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -51,7 +52,7 @@ export function ReportCalendar({
                     className={cn("aspect-square rounded-[4px] transition-[background-color,transform] duration-300 hover:scale-110", fill)}
                   >
                     <span className="sr-only">
-                      {FULL[mi]} {y.year} report ({r.href.endsWith(".docx") ? "DOCX" : "PDF"}, opens in a new tab)
+                      {linkName(r.href) ?? `${FULL[mi]} ${y.year} report`} (opens in a new tab)
                     </span>
                   </a>
                 ) : (

@@ -27,6 +27,7 @@ import { IconTile } from "@/components/ui/ServiceIcon";
 import { services } from "@/lib/services";
 import { contact, links, mainNav, platforms } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { linkName } from "@/lib/link-names";
 import { getLenis } from "@/components/motion/SmoothScroll";
 
 const investorMenu = [
@@ -39,6 +40,15 @@ const investorMenu = [
   { label: "Client bank accounts", text: "The only accounts to pay us", href: "/client-bank-accounts", icon: Landmark },
   { label: "Links & downloads", text: "Forms, policies, regulator links", href: "/links", icon: FileText },
 ];
+
+/** Short labels for the trading platforms list; each is part of the platform link's canonical name. */
+const platformLabel: Record<string, string> = {
+  web: "Web trading",
+  ios: "iOS app",
+  android: "Android app",
+  exe: "Exe Based",
+  call: "Call 011-23350670",
+};
 
 const loginMenu = [
   { label: "Web trading", text: "Trade and invest via our website", href: links.webTrade, icon: ChartColumn },
@@ -159,7 +169,7 @@ export function Navbar() {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu((m) => (m === key ? null : m));
         }}
       >
-        <Link href={href} aria-current={isActive(href) ? "page" : undefined} className={cn(linkClass(href), "pr-1")}>
+        <Link href={href} aria-label={linkName(href) ?? label} aria-current={isActive(href) ? "page" : undefined} className={cn(linkClass(href), "pr-1")}>
           <Roll text={label} />
         </Link>
         <button
@@ -200,6 +210,7 @@ export function Navbar() {
         {services.map((s) => (
           <li key={s.id}>
             <Link
+              aria-label={s.title}
               href={s.id === "pms" ? "/pms" : `/services/${s.id}`}
               onClick={() => setMenu(null)}
               className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-sky"
@@ -220,10 +231,11 @@ export function Navbar() {
             <li key={p.id}>
               <a
                 href={p.href}
+                aria-label={`${linkName(p.href) ?? p.name}${p.href.startsWith("http") ? " (opens in a new tab)" : ""}`}
                 {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[0.8125rem] text-body hover:bg-white hover:text-fe-blue"
               >
-                {p.name}
+                {platformLabel[p.id]}
                 <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-50" />
                 {p.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
@@ -259,7 +271,7 @@ export function Navbar() {
             onClick={() => setMenu(null)}
             className="block rounded-lg bg-white px-3 py-2 text-center text-[0.8125rem] font-medium text-fe-blue ring-1 ring-fe-blue-200 hover:bg-fe-blue-50"
           >
-            All products & services
+            Products &amp; Services
           </Link>
         </div>
       </div>
@@ -271,7 +283,7 @@ export function Navbar() {
       <ul className="grid grid-cols-2 gap-0.5">
         {investorMenu.map((m) => (
           <li key={m.href}>
-            <Link href={m.href} onClick={() => setMenu(null)} className="group flex items-center gap-3 rounded-xl p-2.5 hover:bg-sky">
+            <Link href={m.href} aria-label={m.label} onClick={() => setMenu(null)} className="group flex items-center gap-3 rounded-xl p-2.5 hover:bg-sky">
               <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg bg-fe-blue-50 text-fe-blue">
                 <m.icon className="size-[1.05rem]" strokeWidth={1.75} />
               </span>
@@ -285,7 +297,7 @@ export function Navbar() {
       </ul>
       <div className="flex flex-col gap-2 rounded-xl bg-sky p-4">
         <Link href="/investor-information" onClick={() => setMenu(null)} className="mb-2 block rounded-lg bg-fe-blue px-3 py-2 text-center text-[0.8125rem] font-medium text-white hover:bg-fe-blue-dark">
-          Investor information hub
+          Investor Information
         </Link>
         <a href={links.backOffice} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
           <LayoutDashboard aria-hidden="true" className="size-4 text-fe-blue" /> Back office access<span className="sr-only"> (opens in a new tab)</span>
@@ -295,12 +307,12 @@ export function Navbar() {
           <Siren aria-hidden="true" className="size-4 text-fe-blue" /> Escalation matrix
         </Link>
         <Link href="/pms" onClick={() => setMenu(null)} className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
-          <BriefcaseBusiness aria-hidden="true" className="size-4 text-fe-blue" /> PMS documents
+          <BriefcaseBusiness aria-hidden="true" className="size-4 text-fe-blue" /> Portfolio Management Services
         </Link>
-        <a href={links.scores} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
+        <a href={links.scores} target="_blank" rel="noopener noreferrer" aria-label={`${linkName(links.scores)} (opens in a new tab)`} className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
           <Landmark aria-hidden="true" className="size-4 text-fe-blue" /> SEBI SCORES<span className="sr-only"> (opens in a new tab)</span>
         </a>
-        <a href={links.odr} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
+        <a href={links.odr} target="_blank" rel="noopener noreferrer" aria-label={`${linkName(links.odr)} (opens in a new tab)`} className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink hover:text-fe-blue">
           <Scale aria-hidden="true" className="size-4 text-fe-blue" /> SMART ODR<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
@@ -327,7 +339,7 @@ export function Navbar() {
                 ? dropdown("investor", item.href, item.label, investorPanel, "w-[min(46rem,calc(100vw-4rem))]")
                 : (
                   <li key={item.href} className={item.href === "/" ? "hidden xl:block" : undefined}>
-                    <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(item.href)}>
+                    <Link href={item.href} aria-label={linkName(item.href) ?? item.label} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(item.href)}>
                       <Roll text={item.label} />
                     </Link>
                   </li>
@@ -375,6 +387,7 @@ export function Navbar() {
                       href={m.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${linkName(m.href) ?? m.label} (opens in a new tab)`}
                       onClick={() => setMenu(null)}
                       className="group flex items-center gap-3 rounded-xl p-2.5 hover:bg-sky"
                     >
@@ -437,6 +450,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  aria-label={linkName(item.href) ?? item.label}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between rounded-xl px-4 py-3 text-[1.0625rem] font-medium",
