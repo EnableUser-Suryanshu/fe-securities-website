@@ -55,7 +55,7 @@ export default function StartInvestingPage() {
             <h2 id="apps-title" className="text-[1.5rem] font-light text-white sm:text-[1.8rem]">
               Trade on the <span className="font-semibold text-fe-blue-200">go</span>
             </h2>
-            <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-white/75">
+            <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-white/90">
               Whether you are an android user or an iOS user, we have an app for both platforms for placing your orders with us.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

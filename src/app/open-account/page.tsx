@@ -136,7 +136,7 @@ export default function OpenAccountPage() {
                 data-pop
                 className={i === 2 ? "rounded-3xl bg-gradient-to-br from-fe-green to-fe-green-dark p-6 text-white" : "card p-6"}
               >
-                <p className={i === 2 ? "text-[0.8125rem] text-white/80" : "text-[0.8125rem] text-muted"}>{c.label}</p>
+                <p className={i === 2 ? "text-[0.8125rem] text-white/90" : "text-[0.8125rem] text-muted"}>{c.label}</p>
                 <p className="num mt-2 text-[1.8rem] font-semibold leading-tight">{c.value}</p>
               </li>
             ))}
@@ -176,7 +176,7 @@ export default function OpenAccountPage() {
           </div>
           <div className="space-y-4">
             <div className="rounded-3xl bg-gradient-to-br from-fe-blue to-fe-blue-dark p-6 text-white" data-reveal>
-              <p className="text-[0.8125rem] text-white/80">New account opening desk</p>
+              <p className="text-[0.8125rem] text-white/90">New account opening desk</p>
               <a href="tel:01123350670" className="num mt-1 flex items-center gap-2 text-[1.3rem] font-semibold">
                 <Phone aria-hidden="true" className="size-5" /> 011 23350670
               </a>

@@ -34,7 +34,7 @@ export default function NewsPage() {
                 <div className={i === 0 ? "relative h-40 bg-gradient-to-br from-fe-blue to-fe-blue-dark" : "relative h-40 bg-gradient-to-br from-fe-green to-fe-green-dark"}>
                   <div aria-hidden="true" className="absolute -right-10 -top-10 size-44 rounded-full border border-white/20" />
                   <div aria-hidden="true" className="absolute -right-2 -top-2 size-24 rounded-full border border-white/20" />
-                  <Newspaper aria-hidden="true" className="absolute bottom-5 left-6 size-10 text-white/80 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.5} />
+                  <Newspaper aria-hidden="true" className="absolute bottom-5 left-6 size-10 text-white/90 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.5} />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="flex items-center gap-1.5 text-[0.75rem] font-medium text-muted">

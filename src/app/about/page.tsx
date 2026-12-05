@@ -108,7 +108,7 @@ export default function AboutPage() {
               <span className="grid size-12 place-items-center rounded-2xl bg-white/15">
                 <Eye aria-hidden="true" className="size-6" />
               </span>
-              <h3 className="mt-5 text-[0.875rem] font-semibold uppercase tracking-wide text-white/80">Our vision</h3>
+              <h3 className="mt-5 text-[0.875rem] font-semibold uppercase tracking-wide text-white/90">Our vision</h3>
               <p className="mt-2 text-[1.25rem] font-light leading-snug sm:text-[1.45rem]">
                 To follow the highest standards of ethics and compliances while facilitating the trading by clients in securities in a fair
                 and transparent manner, so as to contribute in creation of wealth for investors.

@@ -42,7 +42,7 @@ export function VisionMission({ vision, mission, tone = "green" }: { vision: str
         <span className="grid size-11 place-items-center rounded-2xl bg-white/15">
           <Eye aria-hidden="true" className="size-5" />
         </span>
-        <h3 className="mt-4 text-[0.8125rem] font-semibold uppercase tracking-wide text-white/80">Vision</h3>
+        <h3 className="mt-4 text-[0.8125rem] font-semibold uppercase tracking-wide text-white/90">Vision</h3>
         <p className="mt-2 text-[1.15rem] font-light leading-snug sm:text-[1.3rem]">{vision}</p>
         <svg viewBox="0 0 223 156" aria-hidden="true" className="absolute -bottom-6 -right-6 h-24 w-auto opacity-10">
           <path d="M0 0H111V30H38V66H96V95H38V156H0Z" fill="#fff" />

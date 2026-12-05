@@ -67,11 +67,11 @@ export default function PmsPage() {
               <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-white/85">{pmsAtFes}</p>
             </div>
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur">
-              <p className="flex items-center gap-2 text-[0.8125rem] text-white/80">
+              <p className="flex items-center gap-2 text-[0.8125rem] text-white/90">
                 <Landmark aria-hidden="true" className="size-4" /> SEBI registration
               </p>
               <p className="num mt-1 text-[1.6rem] font-semibold tracking-wide">{PMS_REG_NO}</p>
-              <p className="mt-3 text-[0.8125rem] text-white/80">Bank account for PMS dealings: State Bank of India</p>
+              <p className="mt-3 text-[0.8125rem] text-white/90">Bank account for PMS dealings: State Bank of India</p>
               <Link href="/client-bank-accounts" className="mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-white underline underline-offset-4">
                 Client bank accounts <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>

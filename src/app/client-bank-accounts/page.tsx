@@ -52,7 +52,7 @@ export default function ClientBankAccountsPage() {
                       <Landmark aria-hidden="true" className="size-5" />
                     </span>
                     <span>
-                      <span className="block text-[0.75rem] text-white/75">{b.purpose}</span>
+                      <span className="block text-[0.75rem] text-white/90">{b.purpose}</span>
                       <span className="block text-[1.2rem] font-semibold">{b.bank}</span>
                     </span>
                   </span>
@@ -91,7 +91,7 @@ export default function ClientBankAccountsPage() {
                     </p>
                   </div>
                 </div>
-                {i === 1 && <p className="relative mt-4 text-[0.78rem] leading-relaxed text-white/80">{clientBankIntro.pms}</p>}
+                {i === 1 && <p className="relative mt-4 text-[0.78rem] leading-relaxed text-white/90">{clientBankIntro.pms}</p>}
               </Tilt>
             </li>
           ))}

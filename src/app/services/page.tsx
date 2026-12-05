@@ -278,7 +278,7 @@ export default function ServicesPage() {
               <dl className="mt-3 divide-y divide-white/15">
                 {accountOpening.charges.map((c) => (
                   <div key={c.label} className="flex items-center justify-between gap-4 py-3 text-[0.875rem]">
-                    <dt className="text-white/80">{c.label}</dt>
+                    <dt className="text-white/90">{c.label}</dt>
                     <dd className="whitespace-nowrap font-semibold">{c.value}</dd>
                   </div>
                 ))}

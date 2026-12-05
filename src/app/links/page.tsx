@@ -94,7 +94,7 @@ export default function LinksPage() {
                       <li key={it.label}>
                         <SmartLink href={doc.href} className="group flex items-center justify-between gap-3 rounded-xl bg-sky px-3.5 py-2.5 text-[0.8125rem] text-ink transition-colors hover:bg-fe-blue hover:text-white">
                           <span>{it.label}</span>
-                          <span className="flex shrink-0 items-center gap-1.5 text-[0.6875rem] font-semibold uppercase text-muted group-hover:text-white/80">
+                          <span className="flex shrink-0 items-center gap-1.5 text-[0.6875rem] font-semibold uppercase text-muted group-hover:text-white/90">
                             {doc.type}
                             <Download aria-hidden="true" className="size-3.5" />
                           </span>

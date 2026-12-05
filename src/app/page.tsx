@@ -232,7 +232,7 @@ export default function HomePage() {
               <h2 id="open-title" className="text-[1.85rem] font-light leading-tight text-white sm:text-[2.4rem]">
                 Open your demat &amp; trading account <span className="font-semibold">online</span>
               </h2>
-              <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-white/80">
+              <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-white/90">
                 Keep a scanned copy of your PAN card, cancelled cheque, signature and Aadhaar ready in .jpg format, then complete e-KYC and
                 e-sign.
               </p>
