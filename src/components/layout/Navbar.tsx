@@ -17,6 +17,7 @@ import {
   MessageSquareWarning,
   Scale,
   Siren,
+  Wallet,
   X,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -230,6 +231,14 @@ export function Navbar() {
           >
             Start investing
           </Link>
+          <a
+            href={links.fundTransfer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-2 text-center text-[0.8125rem] font-medium text-fe-blue ring-1 ring-fe-blue-200 hover:bg-fe-blue-50"
+          >
+            <Wallet aria-hidden="true" className="size-3.5" /> Fund transfer<span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <Link
             href="/services"
             onClick={() => setMenu(null)}
@@ -309,6 +318,15 @@ export function Navbar() {
         </ul>
 
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+          <a
+            href={links.fundTransfer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.875rem] font-medium text-ink transition-colors hover:text-fe-blue xl:inline-flex"
+          >
+            <Wallet aria-hidden="true" className="size-4 text-fe-blue" strokeWidth={1.75} />
+            Fund transfer<span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <ButtonLink href={links.webTrade} variant="secondary" icon="none" className="min-h-10">
             Log in
           </ButtonLink>
@@ -395,6 +413,9 @@ export function Navbar() {
             </ButtonLink>
             <ButtonLink href={links.webTrade} variant="secondary" icon="none">
               Log in to web trading
+            </ButtonLink>
+            <ButtonLink href={links.fundTransfer} variant="secondary" icon="none">
+              <Wallet aria-hidden="true" className="size-4" /> Fund transfer
             </ButtonLink>
             <a href={contact.mobileHref} className="num py-2 text-center text-sm text-body">
               Call {contact.mobile}

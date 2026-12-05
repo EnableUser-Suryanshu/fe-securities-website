@@ -7,7 +7,8 @@ import { SubNav } from "@/components/content/SubNav";
 import { RelatedPages } from "@/components/content/RelatedPages";
 import { Tilt } from "@/components/motion/Tilt";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { bankAccounts } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { bankAccounts, links } from "@/lib/site";
 import { clientBankIntro } from "@/lib/investor";
 
 export const metadata: Metadata = {
@@ -29,7 +30,9 @@ export default function ClientBankAccountsPage() {
           { label: "Trading account dealings", value: "HDFC Bank" },
           { label: "PMS dealings", value: "State Bank of India" },
         ]}
-      />
+      >
+        <ButtonLink href={links.fundTransfer}>Fund transfer</ButtonLink>
+      </PageHeader>
       <SubNav group="accounts" label="Account pages" />
 
       <section aria-label="Bank accounts" className="container-fe py-12 sm:py-16">
