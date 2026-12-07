@@ -93,7 +93,7 @@ export const acOpeningProcedure: Block[] = [
   },
   {
     "type": "p",
-    "text": "Phone: 011-23350670 / 9910334461"
+    "text": "Phone: 011-23350670 / 8826900414"
   }
 ];
 
@@ -285,7 +285,7 @@ export const procedureForAccountOpening: Block[] = [
   },
   {
     "type": "p",
-    "text": "Need help? Call FE Securities new account opening desk at 011 23350670 / 011 23350670/ 9910334461"
+    "text": "Need help? Call FE Securities new account opening desk at 011 23350670 / 011 23350670/ 8826900414"
   },
   {
     "type": "p",

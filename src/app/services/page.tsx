@@ -263,7 +263,7 @@ export default function ServicesPage() {
                       </ul>
                       <p className="mt-4 border-t border-line pt-4 text-[0.78rem] leading-relaxed text-muted">
                         Courier address: FE Securities Pvt. Ltd., 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001. Support:{" "}
-                        <span className="num">011-23350670 / 9910334461</span>.
+                        <span className="num">011-23350670 / 8826900414</span>.
                       </p>
                     </div>
                   ),

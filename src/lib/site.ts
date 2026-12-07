@@ -38,10 +38,12 @@ export const contact = {
     "https://www.google.com/maps?q=Arunachal+Building,+19+Barakhamba+Road,+New+Delhi+110001&output=embed",
   landlines: ["011-23350670", "011-23350672", "011-23317382", "011-23317385"],
   landlineDisplay: "011-23350670 / 0672, 23317382 / 7385",
-  mobile: "+91 99103 34461",
-  mobileHref: "tel:+919910334461",
+  mobile: "+91 88269 00414",
+  mobileHref: "tel:+918826900414",
+  // WhatsApp stays on the earlier mobile number (confirmed by the client, December 2026).
   whatsapp: "https://api.whatsapp.com/send?phone=919910334461&text=hi",
-  hours: "Mon – Sat, 9:00 AM – 6:00 PM",
+  whatsappDisplay: "+91 99103 34461",
+  hours: "Mon – Fri, 9:00 AM – 6:00 PM",
   emails: {
     official: "fes@fesecurities.in",
     general: "info@fesecurities.in",
@@ -137,17 +139,17 @@ export const team = [
 export const escalationMatrix = [
   {
     level: "Level 1",
-    title: "Head of Customer Care / Client Servicing",
-    name: "Harisankar Dey",
-    phone: "9871197743",
-    email: "harisankar@fesecurities.in",
-  },
-  {
-    level: "Level 2",
     title: "Customer Care / Client Servicing",
     name: "Dharampal Singh",
     phone: "8130641462",
     email: "dharampal@fesecurities.in",
+  },
+  {
+    level: "Level 2",
+    title: "Head of Customer Care / Client Servicing",
+    name: "Harisankar Dey",
+    phone: "9871197743",
+    email: "harisankar@fesecurities.in",
   },
   {
     level: "Level 3",

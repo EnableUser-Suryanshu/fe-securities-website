@@ -15,7 +15,7 @@ import { telHref } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact FE Securities Pvt. Ltd., 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001. Phone 011-23350670, mobile and WhatsApp +91 99103 34461, email fes@fesecurities.in.",
+    "Contact FE Securities Pvt. Ltd., 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001. Phone 011-23350670, mobile +91 88269 00414, WhatsApp +91 99103 34461, email fes@fesecurities.in.",
   alternates: { canonical: "/contact" },
 };
 
@@ -41,13 +41,13 @@ export default function ContactPage() {
         intro={
           <p>
             Our office is on Barakhamba Road in central New Delhi. You can visit, call, WhatsApp or write to us. We are open Monday to
-            Saturday, 9:00 AM to 6:00 PM.
+            Friday, 9:00 AM to 6:00 PM.
           </p>
         }
         visual="pin"
         facts={[
           { label: "Right now", value: <OfficeStatus /> },
-          { label: "Office hours", value: "Mon – Sat, 9 AM – 6 PM" },
+          { label: "Office hours", value: "Mon – Fri, 9 AM – 6 PM" },
           { label: "Call & trade", value: <SmartLink href="tel:01123350670" className="num inline-flex min-h-6 items-center whitespace-nowrap hover:text-fe-blue">011-23350670</SmartLink> },
         ]}
       >
@@ -90,10 +90,10 @@ export default function ContactPage() {
               <SmartLink href={contact.mobileHref} className="num font-medium text-ink hover:text-fe-blue">
                 {contact.mobile}
               </SmartLink>
-              <CopyButton value="+919910334461" label="mobile number" />
+              <CopyButton value="+918826900414" label="mobile number" />
             </span>
-            <SmartLink href={contact.whatsapp} className="link mt-2 inline-block font-medium">
-              WhatsApp us
+            <SmartLink href={contact.whatsapp} className="link num mt-2 inline-block font-medium">
+              WhatsApp us on {contact.whatsappDisplay}
             </SmartLink>
           </Card>
           <Card icon={Mail} title="Email">
@@ -168,7 +168,7 @@ export default function ContactPage() {
                 <p className="flex items-center gap-2 font-semibold text-ink">
                   <Clock aria-hidden="true" className="size-4 text-fe-blue" /> Office hours
                 </p>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-body">Monday to Saturday, 9:00 AM to 6:00 PM</p>
+                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-body">Monday to Friday, 9:00 AM to 6:00 PM</p>
                 <p className="mt-1 text-[0.8125rem]">
                   <OfficeStatus />
                 </p>
@@ -185,7 +185,7 @@ export default function ContactPage() {
             id="esc-title"
             title="Escalation"
             accent="matrix"
-            description="If your query is not resolved, you can escalate it in the order below. All contacts are based at 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001 and are available Monday to Saturday, 9:00 AM to 6:00 PM."
+            description="If your query is not resolved, you can escalate it in the order below. All contacts are based at 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001 and are available Monday to Friday, 9:00 AM to 6:00 PM."
           />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {escalationMatrix.map((e, i) => (

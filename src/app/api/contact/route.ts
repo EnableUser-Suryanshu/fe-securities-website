@@ -86,7 +86,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           ok: false,
-          error: "Online enquiries are not connected yet. Please email fes@fesecurities.in or call 011-23350670 / +91 99103 34461.",
+          error: "Online enquiries are not connected yet. Please email fes@fesecurities.in or call 011-23350670 / +91 88269 00414.",
         },
         { status: 503 },
       );

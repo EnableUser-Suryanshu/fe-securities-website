@@ -37,9 +37,10 @@ function istNow() {
 
 const officeStatus = () => {
   const { day, minutes } = istNow();
-  const open = day >= 1 && day <= 6 && minutes >= 9 * 60 && minutes < 18 * 60;
+  const open = day >= 1 && day <= 5 && minutes >= 9 * 60 && minutes < 18 * 60;
   if (open) return "open";
-  return day === 6 && minutes >= 18 * 60 ? "closed-weekend" : day === 0 ? "closed-weekend" : "closed";
+  // Closed from Friday 6:00 PM until Monday 9:00 AM.
+  return (day === 5 && minutes >= 18 * 60) || day === 6 || day === 0 ? "closed-weekend" : "closed";
 };
 
 export function NewDelhiClock({ className }: { className?: string }) {
@@ -52,11 +53,11 @@ export function NewDelhiClock({ className }: { className?: string }) {
   );
 }
 
-/** Live office status based on published hours: Monday to Saturday, 9:00 AM to 6:00 PM IST. */
+/** Live office status based on published hours: Monday to Friday, 9:00 AM to 6:00 PM IST. */
 export function OfficeStatus() {
   const status = useSyncExternalStore(subscribe, officeStatus, () => null);
   const time = useIstTime();
-  if (!status) return <span className="text-muted">Monday to Saturday, 9:00 AM to 6:00 PM</span>;
+  if (!status) return <span className="text-muted">Monday to Friday, 9:00 AM to 6:00 PM</span>;
   const open = status === "open";
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">

@@ -43,7 +43,7 @@ export const waysToTrade = [
     key: "d",
     title: "Call & Trade",
     icon: Phone,
-    text: "We even give you the option if you dont want to use any of the above, you want to go old school, we have got you covered. You can call our trading desk and place orders with them directly. Our contact numbers are Landline : 011-23350670/0672, 23317382/7385, mobile: +91 99103 34461",
+    text: "We even give you the option if you dont want to use any of the above, you want to go old school, we have got you covered. You can call our trading desk and place orders with them directly. Our contact numbers are Landline : 011-23350670/0672, 23317382/7385, mobile: +91 88269 00414",
     cta: { label: "Call 011-23350670", href: "tel:01123350670" },
   },
 ] as const;

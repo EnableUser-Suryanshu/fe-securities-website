@@ -41,7 +41,7 @@ const explicit: Record<string, string> = {
   [links.nseNicePlus]: "NSE NICE Plus",
   [links.bseComplaint]: "BSE e-Complaint registration",
   [links.cdslGrievance]: "CDSL grievances",
-  "https://api.whatsapp.com/send?phone=919910334461&text=hi": `WhatsApp us on ${contact.mobile}`,
+  [contact.whatsapp]: `WhatsApp us on ${contact.whatsappDisplay}`,
   "https://maps.app.goo.gl/jgBvV32zJV5QKyNk8": "Open in Google Maps",
   "/documents/2025/06/Fee-Calculator.xlsx": "Download the Excel calculator",
   "https://www.bseindia.com/": "BSE Ltd.",

@@ -94,7 +94,7 @@ export function ContactForm({ mode = "contact" }: { mode?: Mode }) {
         <CircleCheck aria-hidden="true" className="size-8 text-fe-green" />
         <h3 className="mt-4 text-2xl font-semibold">Thank you, we have received your message.</h3>
         <p className="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-body">
-          Our team will get back to you during office hours (Monday to Saturday, 9:00 AM to 6:00 PM). Your reference number is{" "}
+          Our team will get back to you during office hours (Monday to Friday, 9:00 AM to 6:00 PM). Your reference number is{" "}
           <span className="num font-medium text-ink">{status.reference}</span>.
         </p>
         <button type="button" onClick={() => setStatus({ state: "idle" })} className="link mt-6 cursor-pointer text-[0.9375rem] font-medium">

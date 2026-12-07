@@ -35,7 +35,7 @@ export default function FeedbackPage() {
           {[
             { icon: Mail, label: "Email", value: contact.emails.official, href: `mailto:${contact.emails.official}` },
             { icon: Phone, label: "Call", value: "011-23350670", href: "tel:01123350670" },
-            { icon: MessageCircle, label: "WhatsApp us on", value: contact.mobile, href: contact.whatsapp },
+            { icon: MessageCircle, label: "WhatsApp us on", value: contact.whatsappDisplay, href: contact.whatsapp },
           ].map((c) => (
             <li key={c.label} data-reveal>
               <SmartLink

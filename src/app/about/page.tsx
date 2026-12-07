@@ -248,7 +248,7 @@ export default function AboutPage() {
                               <br />
                               011 23350672
                               <br />
-                              9910334461
+                              8826900414
                             </td>
                           </tr>
                         ))}
