@@ -40,7 +40,19 @@ const nextConfig: NextConfig = {
         "/news/margin-collection-guidelines",
       ],
     ];
-    return map.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      // The bare domain redirects to www, which was (and stays) the site's canonical address.
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "fesecurities.in" }],
+        destination: "https://www.fesecurities.in/:path*",
+        permanent: true,
+      },
+      // Old WordPress document links (used by Google, exchanges and old emails) → the same files here.
+      { source: "/wp-content/uploads/:path*", destination: "/documents/:path*", permanent: true },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      ...map.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   partialPrefetching: true,
   turbopack: {

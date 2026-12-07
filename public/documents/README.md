@@ -5,8 +5,8 @@ The folder layout mirrors the old `/wp-content/uploads/` paths, so `2025/06/Fee-
 `https://www.fesecurities.in/wp-content/uploads/2025/06/Fee-Calculator.xlsx` there. The new website links to these copies
 (served at `/documents/...`).
 
-Not included: the Windows trading terminal installer `TWS_x64_Internet.zip` (94 MB, above GitHub's recommended file size),
-which the website still links to on fesecurities.in. `images/` holds the UPI QR codes and the depository complaint chart.
+Not included: the Windows trading terminal installer `TWS_x64_Internet.zip` (94 MB, above GitHub's recommended file size).
+It is deployed to Vercel from a local, git-ignored copy at `public/wp-content/themes/FinancialService/`, its old address. `images/` holds the UPI QR codes and the depository complaint chart.
 
 96 files.
 

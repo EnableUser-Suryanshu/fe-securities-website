@@ -11,6 +11,7 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import type { Preset } from "@/components/three/voxels";
 import { services } from "@/lib/services";
 import { links, optionsPrecautions } from "@/lib/site";
+import { isFile } from "@/lib/utils";
 
 /** The four ways to trade, worded as on the official equities, derivatives and start-investing pages. */
 export const waysToTrade = [
@@ -64,7 +65,7 @@ export function WaysToTrade() {
             {("ctas" in w ? w.ctas : [w.cta]).map((c) => (
               <SmartLink key={c.href} href={c.href} className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-fe-blue hover:text-fe-blue-dark">
                 {c.label}
-                {c.href.startsWith("http") && <ArrowUpRight aria-hidden="true" className="size-3.5" />}
+                {(c.href.startsWith("http") || isFile(c.href)) && <ArrowUpRight aria-hidden="true" className="size-3.5" />}
               </SmartLink>
             ))}
           </div>
@@ -126,7 +127,7 @@ export function ServiceDetail({
         facts={facts}
       >
         {s.links.slice(0, 2).map((l, i) => (
-          <ButtonLink key={l.href + l.label} href={l.href === "#platforms" ? "/start-investing" : l.href} variant={i === 0 ? "primary" : "secondary"} icon={l.href.startsWith("http") ? "auto" : "arrow"}>
+          <ButtonLink key={l.href + l.label} href={l.href === "#platforms" ? "/start-investing" : l.href} variant={i === 0 ? "primary" : "secondary"} icon={l.href.startsWith("http") || isFile(l.href) ? "auto" : "arrow"}>
             {l.label}
           </ButtonLink>
         ))}

@@ -26,7 +26,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { IconTile } from "@/components/ui/ServiceIcon";
 import { services } from "@/lib/services";
 import { contact, links, mainNav, platforms } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, isFile } from "@/lib/utils";
 import { linkName } from "@/lib/link-names";
 import { getLenis } from "@/components/motion/SmoothScroll";
 
@@ -227,20 +227,23 @@ export function Navbar() {
       <div className="rounded-xl bg-sky p-4">
         <p className="text-[0.75rem] font-semibold text-muted">Trading platforms</p>
         <ul className="mt-2 space-y-0.5">
-          {platforms.map((p) => (
+          {platforms.map((p) => {
+            const newTab = p.href.startsWith("http") || isFile(p.href);
+            return (
             <li key={p.id}>
               <a
                 href={p.href}
-                aria-label={`${linkName(p.href) ?? p.name}${p.href.startsWith("http") ? " (opens in a new tab)" : ""}`}
-                {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                aria-label={`${linkName(p.href) ?? p.name}${newTab ? " (opens in a new tab)" : ""}`}
+                {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[0.8125rem] text-body hover:bg-white hover:text-fe-blue"
               >
                 {platformLabel[p.id]}
                 <ArrowUpRight aria-hidden="true" className="size-3.5 opacity-50" />
-                {p.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}
+                {newTab && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <div className="mt-3 grid gap-1.5">
           <Link

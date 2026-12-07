@@ -14,7 +14,7 @@ export function telHref(phone: string) {
 
 /** Documents under /documents are files, not pages: open them in a new tab. */
 export function isFile(href: string) {
-  return href.startsWith("/documents/");
+  return href.startsWith("/documents/") || href.startsWith("/wp-content/");
 }
 
 export function isExternal(href: string) {

@@ -237,7 +237,8 @@ export const links = {
   backOffice: "https://backoffice.fesecurities.in:8085/capexweb/capexweb/",
   accountOpeningPdf: `${WP}/2025/01/Procedure-for-account-opening.pdf`,
   webTrade: "https://webtrade.fesecurities.in/#!/app",
-  exeTrade: `${ORIGINAL_SITE}/wp-content/themes/FinancialService/TWS_x64_Internet.zip`,
+  // Served from this site at the old WordPress address, so existing links keep working.
+  exeTrade: "/wp-content/themes/FinancialService/TWS_x64_Internet.zip",
   iosApp: "https://apps.apple.com/in/app/fesecu/id6444787023",
   androidApp: "https://play.google.com/store/apps/details?id=com.fesec.xts&pcampaignid=web_share",
   ipo: "https://fesecurities.eipo.finovo.tech/",
