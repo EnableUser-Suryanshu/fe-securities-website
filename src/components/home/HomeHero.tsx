@@ -100,7 +100,7 @@ export function HomeHero() {
             </ButtonLink>
           </div>
           <p className="mt-3 text-[0.75rem] text-muted" data-reveal>
-            Trading account opening: no charges. Individual CDSL demat account: Rs. 250 + GST.
+            Demat &amp; trading account opening: no charges. Individual CDSL demat annual maintenance: Rs. 250 + GST.
           </p>
 
           <ul className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3" data-pop-group>

@@ -136,11 +136,14 @@ export const accountOpening = {
     "Visit ekyc.fesecurities.in to complete the e-sign process and follow the instructions provided.",
     "Offline: download the application form, affix & sign a passport-size photo, complete In-Person Verification (webcam or in person), and email soft copies to fes@fesecurities.in before couriering hard copies.",
   ],
+  // As per the DP tariff chart: no charge for opening a demat (or trading) account; the Rs. 250 / Rs. 750
+  // figures are annual maintenance charges for non-BSDA demat accounts, levied at the beginning of the year.
   charges: [
-    { label: "Individual CDSL Demat Account", value: "Rs. 250 + GST" },
-    { label: "Corporate CDSL Demat Account", value: "Rs. 750 + GST" },
-    { label: "Trading Account", value: "No charges" },
+    { label: "Demat & trading account opening", value: "Nil" },
+    { label: "Individual demat, annual maintenance", value: "Rs. 250 + GST" },
+    { label: "Corporate demat, annual maintenance", value: "Rs. 750 + GST" },
   ],
+  chargesNote: "Annual maintenance charges apply to non-BSDA demat accounts and are levied at the beginning of the year.",
   offline: [
     { title: "Application form", text: "Equity trading and demat account form, downloadable from the Links & downloads page. DDPI (on stamp paper) is optional." },
     { title: "Passport-size photo", text: "Affix and sign across the equity and derivatives applications." },
@@ -153,7 +156,7 @@ export const accountOpening = {
   offlineSteps: [
     "Keep all forms and supporting documents ready.",
     "E-mail the soft copy of all the forms to fes@fesecurities.in. The forms will be reviewed and you will be informed if any corrections are required.",
-    "After the forms are reviewed, courier the documents and a cheque in favour of FE Securities Pvt. Ltd for the account opening charges.",
+    "After the forms are reviewed, courier the documents and a cheque in favour of FE Securities Pvt. Ltd for the annual maintenance charges (opening the account is free).",
   ],
   aadhaarRule:
     "An individual demat and trading account can be opened online if the mobile number is linked to the Aadhaar. As per the regulations, new accounts cannot be opened if the PAN is not linked with Aadhaar. Even if Aadhaar is successfully linked with PAN, it must still be updated in the IT records, which can take up to 7 working days.",

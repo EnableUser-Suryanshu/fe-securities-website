@@ -74,8 +74,9 @@ export const acOpeningProcedure: Block[] = [
   {
     "type": "ul",
     "items": [
-      "Individual CDSL Demat Account – Rs. 250 + GST",
-      "Corporate CDSL Demat Account – Rs. 750 + GST",
+      "Account opening – Nil",
+      "Individual CDSL Demat Account – Rs. 250 + GST annual maintenance",
+      "Corporate CDSL Demat Account – Rs. 750 + GST annual maintenance",
       "Trading Account – No charges"
     ]
   },
@@ -294,13 +295,13 @@ export const procedureForAccountOpening: Block[] = [
   {
     "type": "ul",
     "items": [
-      "Individual CDSL Demat Account opening charges ₹250 + GST"
+      "Individual CDSL Demat Account annual maintenance charges ₹250 + GST"
     ]
   },
   {
     "type": "ul",
     "items": [
-      "Corporate CDSL Demat Account opening charges ₹750 + GST"
+      "Corporate CDSL Demat Account annual maintenance charges ₹750 + GST"
     ]
   },
   {

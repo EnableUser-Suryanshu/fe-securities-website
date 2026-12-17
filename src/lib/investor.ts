@@ -79,7 +79,7 @@ export const documents: InvestorDoc[] = [
   { title: "Change of DP and Bank Details", href: `${WP}/2020/11/Change-of-DP-and-Bank-details.zip`, category: "Forms & KYC", type: "ZIP" },
   { title: "Trading Account Closure", href: `${WP}/2020/11/TRADING-ACCOUNT-CLOSURE.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "Request for Freezing", href: links.freezingRequestPdf, category: "Forms & KYC", type: "PDF" },
-  { title: "DP Tariff Chart", href: `${WP}/2026/05/TARIFF-CHART.pdf`, category: "Forms & KYC", type: "PDF" },
+  { title: "DP Tariff Chart", href: links.tariffChartPdf, category: "Forms & KYC", type: "PDF" },
 
   // Regulators & portals
   { title: "SEBI", href: "https://www.sebi.gov.in/", category: "Regulators & Portals", type: "Portal" },

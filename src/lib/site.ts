@@ -277,6 +277,7 @@ export const links = {
   freezingPolicyPdf: `${WP}/2024/07/Policy-for-voluntary-freezing-of-clients-online-access.pdf`,
   freezingRequestPdf: `${WP}/2024/08/Request-for-freezing.pdf`,
   incapacitatedSopPdf: `${WP}/2026/01/Nomination-SOP-Final-2-8-1.pdf`,
+  tariffChartPdf: `${WP}/2026/05/TARIFF-CHART.pdf`,
 } as const;
 
 export const platforms = [

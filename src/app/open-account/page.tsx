@@ -19,7 +19,7 @@ import { accountOpeningNote, contact, links } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Open an Account",
   description:
-    "Open a demat and trading account with FE Securities online (e-KYC and e-sign) or offline: documents required, income proof for F&O, In-Person Verification and account opening charges.",
+    "Open a demat and trading account with FE Securities online (e-KYC and e-sign) or offline: documents required, income proof for F&O, In-Person Verification and charges.",
   alternates: { canonical: "/open-account" },
 };
 
@@ -128,26 +128,33 @@ export default function OpenAccountPage() {
           />
         </Block>
 
-        <Block id="charges" title="Account opening" accent="charges">
+        <Block id="charges" title="Account" accent="charges">
           <ul className="grid gap-3 md:grid-cols-3" data-pop-group>
             {accountOpening.charges.map((c, i) => (
               <li
                 key={c.label}
                 data-pop
-                className={i === 2 ? "rounded-3xl bg-gradient-to-br from-fe-green to-fe-green-dark p-6 text-white" : "card p-6"}
+                className={i === 0 ? "rounded-3xl bg-gradient-to-br from-fe-green to-fe-green-dark p-6 text-white" : "card p-6"}
               >
-                <p className={i === 2 ? "text-[0.8125rem] text-white/90" : "text-[0.8125rem] text-muted"}>{c.label}</p>
+                <p className={i === 0 ? "text-[0.8125rem] text-white/90" : "text-[0.8125rem] text-muted"}>{c.label}</p>
                 <p className="num mt-2 text-[1.8rem] font-semibold leading-tight">{c.value}</p>
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-[0.8125rem] leading-relaxed text-muted">
+            {accountOpening.chargesNote} All charges are listed in the{" "}
+            <SmartLink href={links.tariffChartPdf} className="link">
+              DP Tariff Chart
+            </SmartLink>
+            .
+          </p>
         </Block>
 
         <Block id="income" title="Income proof for" accent="F&O trading" description="Any one of the following, if you want to trade in futures and options.">
           <CheckGrid items={accountOpening.incomeProof} cols={3} />
         </Block>
 
-        <Block id="official-procedure" title="The procedure," accent="word for word" description="Both account-opening pages of our earlier website, exactly as published.">
+        <Block id="official-procedure" title="The procedure," accent="word for word" description="Both account-opening pages of our earlier website, as published, with the charges corrected to match the DP tariff chart (December 2026).">
           <div className="card px-6">
             <AccordionItem title="A/C Opening Procedure: Procedure for Opening Demat and Trading Account" name="procedure">
               <div className="space-y-3">

@@ -27,7 +27,7 @@ const features = [
 
 const stats = [
   { value: 1995, from: 1960, prefix: "", label: "Established in New Delhi" },
-  { value: 0, from: 0, prefix: "Rs. ", label: "Trading account opening charges" },
+  { value: 0, from: 0, prefix: "Rs. ", label: "Account opening charges" },
   { value: 3, from: 0, prefix: "", label: "Exchange segments: NSE CM, NSE F&O, BSE CM" },
 ];
 
@@ -59,7 +59,7 @@ const faqs = [
     q: "What are the account opening charges?",
     a: (
       <>
-        {accountOpening.charges.map((c) => `${c.label}: ${c.value}`).join(". ")}.
+        {accountOpening.charges.map((c) => `${c.label}: ${c.value}`).join(". ")}. {accountOpening.chargesNote}
       </>
     ),
   },
@@ -256,7 +256,7 @@ export default function HomePage() {
               </ul>
             </div>
             <div className="rounded-2xl bg-white/95 p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur" data-reveal>
-              <p className="text-[0.8125rem] font-semibold text-muted">Account opening charges</p>
+              <p className="text-[0.8125rem] font-semibold text-muted">Account charges</p>
               <dl className="mt-2 divide-y divide-line">
                 {accountOpening.charges.map((c) => (
                   <div key={c.label} className="flex items-center justify-between gap-4 py-2.5 text-[0.875rem]">
