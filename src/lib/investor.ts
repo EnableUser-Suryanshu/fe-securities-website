@@ -25,7 +25,7 @@ export const documents: InvestorDoc[] = [
   { title: "Investor Charter (Stock Brokers & Depository Participants)", href: links.investorCharterPage, category: "Investor Charter & Rights", type: "Page" },
   { title: "Annexure A: Investor Charter (Stock Brokers)", href: `${WP}/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf`, category: "Investor Charter & Rights", type: "PDF" },
   { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: links.pmsCharter, category: "Investor Charter & Rights", type: "PDF" },
-  { title: "Rights and Obligations of Beneficial Owner and Depository Participant", href: `${WP}/2026/05/RIGHT-AND-OBLIGATION-FORM.pdf`, category: "Investor Charter & Rights", type: "PDF" },
+  { title: "Rights and Obligations of Beneficial Owner and Depository Participant", href: `${WP}/2026/12/RIGHT-AND-OBLIGATION-FORM.pdf`, category: "Investor Charter & Rights", type: "PDF" },
   { title: "Client Registration Documents in Vernacular Languages (NSE)", href: "https://www.nseindia.com/trade/members-client-registration-documents", category: "Investor Charter & Rights", type: "Portal" },
   { title: "Code of Conduct for Depositories", href: "https://www.wealthdiscovery.in/static/codeofconductfordepositories.pdf", category: "Investor Charter & Rights", type: "PDF" },
   { title: "Code of Conduct for Participants", href: "https://www.wealthdiscovery.in/static/codeofconductforparticipants.pdf", category: "Investor Charter & Rights", type: "PDF" },
@@ -67,6 +67,9 @@ export const documents: InvestorDoc[] = [
   { title: "FATCA & CRS, Company", href: `${WP}/2020/11/FATCA-CO.zip`, category: "Forms & KYC", type: "ZIP" },
   { title: "FATCA & CRS, HUF", href: `${WP}/2020/11/FATCA-HUF.zip`, category: "Forms & KYC", type: "ZIP" },
   { title: "FESPL DP Account Opening Form", href: `${WP}/2026/05/ACCOUNT-OPENING-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
+  // Latest SEBI nomination format (Annexure-A, with the Annexure-B opt-out declaration) and the CDSL SMS alerts form, December 2026.
+  { title: "Nomination Form for Demat Account and MF Folios", href: `${WP}/2026/12/NOMINATION-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
+  { title: "CDSL SMS Alerts Registration / Modification Form", href: `${WP}/2026/12/SMS-ALERTS-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "SARAL Account Opening Form", href: `${WP}/2026/06/NEW-SARAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "KYC Annexure 2.1, NRI", href: `${WP}/2020/11/Kyc-Annexure-2.1-NRI.pdf`, category: "Forms & KYC", type: "PDF" },
   { title: "Aadhaar Consent", href: `${WP}/2020/11/AADHAAR-CONSENT.zip`, category: "Forms & KYC", type: "ZIP" },

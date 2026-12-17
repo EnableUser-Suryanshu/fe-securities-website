@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
       // Old WordPress document links (used by Google, exchanges and old emails) → the same files here.
       { source: "/wp-content/uploads/:path*", destination: "/documents/:path*", permanent: true },
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      // Superseded documents → their latest version (temporary, so a future update can move them again).
+      { source: "/documents/2026/05/RIGHT-AND-OBLIGATION-FORM.pdf", destination: "/documents/2026/12/RIGHT-AND-OBLIGATION-FORM.pdf", permanent: false },
       ...map.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

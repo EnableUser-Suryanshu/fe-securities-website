@@ -8,7 +8,7 @@ The folder layout mirrors the old `/wp-content/uploads/` paths, so `2025/06/Fee-
 The Windows trading terminal installer `TWS_x64_Internet.zip` (94 MB) lives at `public/wp-content/themes/FinancialService/`,
 its old address, so existing links keep working. `images/` holds the UPI QR codes and the depository complaint chart.
 
-96 files.
+97 files.
 
 | File | Size | Original address |
 | --- | --- | --- |
@@ -92,7 +92,6 @@ its old address, so existing links keep working. `images/` holds the UPI QR code
 | [2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf](2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf) | 274 KB | https://www.fesecurities.in/wp-content/uploads/2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf |
 | [2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf](2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf) | 262 KB | https://www.fesecurities.in/wp-content/uploads/2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf |
 | [2026/05/PMS-APRIL-2026.pdf](2026/05/PMS-APRIL-2026.pdf) | 86 KB | https://www.fesecurities.in/wp-content/uploads/2026/05/PMS-APRIL-2026.pdf |
-| [2026/05/RIGHT-AND-OBLIGATION-FORM.pdf](2026/05/RIGHT-AND-OBLIGATION-FORM.pdf) | 173 KB | https://www.fesecurities.in/wp-content/uploads/2026/05/RIGHT-AND-OBLIGATION-FORM.pdf |
 | [2026/05/TARIFF-CHART.pdf](2026/05/TARIFF-CHART.pdf) | 65 KB | https://www.fesecurities.in/wp-content/uploads/2026/05/TARIFF-CHART.pdf |
 | [2026/06/NEW-SARAL-FORM.pdf](2026/06/NEW-SARAL-FORM.pdf) | 1.2 MB | https://www.fesecurities.in/wp-content/uploads/2026/06/NEW-SARAL-FORM.pdf |
 | [2026/07/JUNE-2026.pdf](2026/07/JUNE-2026.pdf) | 197 KB | https://www.fesecurities.in/wp-content/uploads/2026/07/JUNE-2026.pdf |
@@ -108,3 +107,14 @@ its old address, so existing links keep working. `images/` holds the UPI QR code
 | [images/complaint-resolution-depositories.png](images/complaint-resolution-depositories.png) | 125 KB | (image from the old website) |
 | [images/upi-qr-hdfc-trading.jpeg](images/upi-qr-hdfc-trading.jpeg) | 86 KB | (image from the old website) |
 | [images/upi-qr-sbi-pms.jpeg](images/upi-qr-sbi-pms.jpeg) | 84 KB | (image from the old website) |
+
+## Added after the switch to the new website
+
+Supplied by FE Securities in December 2026. `2026/12/RIGHT-AND-OBLIGATION-FORM.pdf` replaces the May 2026 version
+(the old address `/documents/2026/05/RIGHT-AND-OBLIGATION-FORM.pdf` redirects to it).
+
+| File | Size | Contents |
+| --- | --- | --- |
+| [2026/12/NOMINATION-FORM.pdf](2026/12/NOMINATION-FORM.pdf) | 556 KB | SEBI format for nomination for demat accounts and MF folios (Annexure-A) and opt-out declaration (Annexure-B) |
+| [2026/12/SMS-ALERTS-FORM.pdf](2026/12/SMS-ALERTS-FORM.pdf) | 70 KB | CDSL SMS alerts registration / modification form (Annexure 2.4) |
+| [2026/12/RIGHT-AND-OBLIGATION-FORM.pdf](2026/12/RIGHT-AND-OBLIGATION-FORM.pdf) | 183 KB | Rights and obligations of beneficial owner and depository participant |

@@ -31,6 +31,8 @@ const downloads: { title: string; items: { label: string; match: string }[] }[] 
     title: "KYC registration form for DP",
     items: [
       { label: "FESPL DP account opening form", match: "FESPL DP Account Opening Form" },
+      { label: "Nomination form", match: "Nomination Form for Demat Account" },
+      { label: "CDSL SMS alerts form", match: "CDSL SMS Alerts" },
       { label: "SARAL AOF", match: "SARAL Account Opening Form" },
       { label: "KYC Annexure 2.1 NRI", match: "KYC Annexure 2.1" },
       { label: "Aadhaar consent", match: "Aadhaar Consent" },

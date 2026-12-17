@@ -34,6 +34,8 @@ export default function DepositoryPage() {
           items={[
             { label: "DP Investor Charter", href: "/investor-charter#depository-participant" },
             pick("FESPL DP Account Opening Form"),
+            pick("Nomination Form for Demat Account"),
+            pick("CDSL SMS Alerts"),
             pick("Rights and Obligations of Beneficial Owner"),
             pick("DP Tariff Chart"),
           ].map((d) => ("label" in d ? d : { label: d.title, href: d.href }))}
