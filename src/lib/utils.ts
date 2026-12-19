@@ -12,9 +12,9 @@ export function telHref(phone: string) {
   return `tel:${digits}`;
 }
 
-/** Documents under /documents are files, not pages: open them in a new tab. */
+/** Documents under /documents, and files uploaded in the admin panel, are files, not pages: open them in a new tab. */
 export function isFile(href: string) {
-  return href.startsWith("/documents/") || href.startsWith("/wp-content/");
+  return href.startsWith("/documents/") || href.startsWith("/wp-content/") || href.startsWith("https://cdn.sanity.io/files/");
 }
 
 export function isExternal(href: string) {

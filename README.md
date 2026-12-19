@@ -11,6 +11,12 @@ npm run dev -- -p 3100   # http://localhost:3100
 npm run build && npm start
 ```
 
+## Admin panel (Sanity)
+
+FE Securities edits complaint reports, the documents library, portal links, contact numbers, the escalation matrix and
+notices at [/studio](https://www.fesecurities.in/studio). Content is pulled from Sanity at build time, and publishing
+triggers a rebuild. See [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md) for the client guide and developer notes.
+
 ## Design direction (v2, October 2026)
 
 Redesigned with [mastertrust.co.in](https://mastertrust.co.in/) as the layout reference, keeping FE Securities' own brand,

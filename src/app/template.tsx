@@ -19,7 +19,8 @@ export default function Template({ children }: { children: ReactNode }) {
   useGSAP(() => {
     const first = !hasNavigated;
     hasNavigated = true;
-    if (first || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // No curtain on reduced motion, or into the admin panel (/studio), which has its own loading screen.
+    if (first || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.location.pathname.startsWith("/studio")) return;
     gsap
       .timeline()
       // y: 0 cancels the pixel offset GSAP parses from the stylesheet's translateY(100%).

@@ -3,6 +3,7 @@
  * fesecurities.in/a-c-opening-procedure/ and fesecurities.in/procedure-account-opening/
  */
 import type { Block } from "./types";
+import { contact } from "../site";
 
 export const acOpeningProcedure: Block[] = [
   {
@@ -94,7 +95,7 @@ export const acOpeningProcedure: Block[] = [
   },
   {
     "type": "p",
-    "text": "Phone: 011-23350670 / 8826900414"
+    "text": `Phone: 011-23350670 / ${contact.mobileDigits}`
   }
 ];
 
@@ -286,7 +287,7 @@ export const procedureForAccountOpening: Block[] = [
   },
   {
     "type": "p",
-    "text": "Need help? Call FE Securities new account opening desk at 011 23350670 / 011 23350670/ 8826900414"
+    "text": `Need help? Call FE Securities new account opening desk at 011 23350670 / 011 23350670/ ${contact.mobileDigits}`
   },
   {
     "type": "p",

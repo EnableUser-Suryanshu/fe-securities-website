@@ -7,7 +7,7 @@ import { RelatedPages } from "@/components/content/RelatedPages";
 import { Block } from "@/components/content/Blocks";
 import { DocumentLibrary } from "@/components/investor/DocumentLibrary";
 import { SmartLink } from "@/components/ui/SmartLink";
-import { docCategories, documents } from "@/lib/investor";
+import { docByKey, docCategories, documents } from "@/lib/investor";
 
 export const metadata: Metadata = {
   title: "Links & Downloads",
@@ -15,50 +15,48 @@ export const metadata: Metadata = {
   alternates: { canonical: "/links" },
 };
 
-/** The “Download” groups exactly as on the official Links page. */
-const downloads: { title: string; items: { label: string; match: string }[] }[] = [
-  { title: "CVL KRA", items: [{ label: "Individual", match: "KRA Form, Individual" }, { label: "Corporate & HUF", match: "KRA Form, Corporate" }] },
-  { title: "Central KYC form", items: [{ label: "Individual", match: "Central KYC Form" }] },
+/** The “Download” groups exactly as on the official Links page. Entries are library items, by their fixed key. */
+const downloads: { title: string; items: { label: string; docKey: string }[] }[] = [
+  { title: "CVL KRA", items: [{ label: "Individual", docKey: "kraIndividual" }, { label: "Corporate & HUF", docKey: "kraNonIndividual" }] },
+  { title: "Central KYC form", items: [{ label: "Individual", docKey: "ckycIndividual" }] },
   {
     title: "FATCA & CRS KYC (mandatory)",
     items: [
-      { label: "FATCA Individual", match: "FATCA & CRS, Individual" },
-      { label: "FATCA Company", match: "FATCA & CRS, Company" },
-      { label: "FATCA HUF", match: "FATCA & CRS, HUF" },
+      { label: "FATCA Individual", docKey: "fatcaIndividual" },
+      { label: "FATCA Company", docKey: "fatcaCompany" },
+      { label: "FATCA HUF", docKey: "fatcaHuf" },
     ],
   },
   {
     title: "KYC registration form for DP",
     items: [
-      { label: "FESPL DP account opening form", match: "FESPL DP Account Opening Form" },
-      { label: "Nomination form", match: "Nomination Form for Demat Account" },
-      { label: "CDSL SMS alerts form", match: "CDSL SMS Alerts" },
-      { label: "SARAL AOF", match: "SARAL Account Opening Form" },
-      { label: "KYC Annexure 2.1 NRI", match: "KYC Annexure 2.1" },
-      { label: "Aadhaar consent", match: "Aadhaar Consent" },
+      { label: "FESPL DP account opening form", docKey: "dpAccountOpeningForm" },
+      { label: "Nomination form", docKey: "nominationForm" },
+      { label: "CDSL SMS alerts form", docKey: "smsAlertsForm" },
+      { label: "SARAL AOF", docKey: "saralForm" },
+      { label: "KYC Annexure 2.1 NRI", docKey: "kycAnnexureNri" },
+      { label: "Aadhaar consent", docKey: "aadhaarConsent" },
     ],
   },
   {
     title: "KYC registration form for trading",
     items: [
-      { label: "FESPL trading account open form", match: "FESPL Trading Account Opening Form" },
-      { label: "KYC mandatory documents", match: "KYC Mandatory Documents" },
-      { label: "Revalidation format FES 17-2-20", match: "Revalidation Format" },
-      { label: "Change of DP and bank details", match: "Change of DP and Bank Details" },
-      { label: "Trading account closure", match: "Trading Account Closure" },
+      { label: "FESPL trading account open form", docKey: "tradingAccountOpeningForm" },
+      { label: "KYC mandatory documents", docKey: "kycMandatoryDocuments" },
+      { label: "Revalidation format FES 17-2-20", docKey: "revalidationFormat" },
+      { label: "Change of DP and bank details", docKey: "changeOfDpBankDetails" },
+      { label: "Trading account closure", docKey: "tradingAccountClosure" },
     ],
   },
   {
     title: "DP documents",
     items: [
-      { label: "Rights and obligations of BO and DP", match: "Rights and Obligations of Beneficial Owner" },
-      { label: "DP tariff chart", match: "DP Tariff Chart" },
-      { label: "Monitoring of collateral at client level", match: "Monitoring of Collateral" },
+      { label: "Rights and obligations of BO and DP", docKey: "rightsAndObligations" },
+      { label: "DP tariff chart", docKey: "tariffChartPdf" },
+      { label: "Monitoring of collateral at client level", docKey: "collateralMonitoring" },
     ],
   },
 ];
-
-const find = (m: string) => documents.find((d) => d.title.startsWith(m));
 
 export default function LinksPage() {
   return (
@@ -90,7 +88,7 @@ export default function LinksPage() {
                 <h3 className="text-[0.9375rem] font-semibold">{g.title}</h3>
                 <ul className="mt-3 grid gap-1.5">
                   {g.items.map((it) => {
-                    const doc = find(it.match);
+                    const doc = docByKey(it.docKey);
                     if (!doc) return null;
                     return (
                       <li key={it.label}>

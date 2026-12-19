@@ -3,21 +3,14 @@
 import { useEffect, useState } from "react";
 import { Megaphone, Pause, Play, X } from "lucide-react";
 import { SmartLink } from "@/components/ui/SmartLink";
-import { links } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-/** Short forms of the official “Attention investors” notices; full text is in the footer. */
-const messages = [
-  { text: "Pay 20% upfront margin of the transaction value to trade in the cash market segment.", cta: "Notices", href: "/notices" },
-  { text: "KYC is a one-time exercise while dealing in securities markets.", cta: "KYC validation", href: "/kyc-validation" },
-  { text: "Update your mobile number with your Depository Participant to receive CDSL alerts the same day.", cta: "Notices", href: "/notices" },
-  { text: "No need to issue cheques while subscribing to an IPO.", cta: "IPO Applications", href: "/services/ipo" },
-  { text: "Open your demat and trading account online with e-KYC.", cta: "Open an account", href: links.openAccount },
-];
 
 const INTERVAL = 6000;
 
-export function AnnouncementBar() {
+export type Announcement = { text: string; cta: string; href: string };
+
+/** `messages` are the short notices from the admin panel (see `announcements` in lib/investor). */
+export function AnnouncementBar({ messages }: { messages: Announcement[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
@@ -28,9 +21,10 @@ export function AnnouncementBar() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setTimeout(() => setI((n) => (n + 1) % messages.length), INTERVAL);
     return () => window.clearTimeout(id);
-  }, [i, paused, hover, closed]);
+  }, [i, paused, hover, closed, messages.length]);
 
-  if (closed) return null;
+  // With every announcement removed in the admin panel, the bar is not shown at all.
+  if (closed || messages.length === 0) return null;
 
   return (
     <div

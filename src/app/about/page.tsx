@@ -248,7 +248,7 @@ export default function AboutPage() {
                               <br />
                               011 23350672
                               <br />
-                              8826900414
+                              {contact.mobileDigits}
                             </td>
                           </tr>
                         ))}

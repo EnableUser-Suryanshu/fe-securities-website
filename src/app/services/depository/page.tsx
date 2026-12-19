@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { Block, DaysGrid } from "@/components/content/Blocks";
 import { LinkPills } from "@/components/content/RichContent";
-import { dpTimelines, documents } from "@/lib/investor";
+import { docByKey, dpTimelines } from "@/lib/investor";
 
 export const metadata: Metadata = {
   title: "Depository Services",
@@ -10,7 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services/depository" },
 };
 
-const pick = (t: string) => documents.find((d) => d.title.startsWith(t))!;
+/** DP forms from the Links & downloads library, by their fixed keys. One removed in the admin panel is left out. */
+const dpForms = ["dpAccountOpeningForm", "nominationForm", "smsAlertsForm", "rightsAndObligations", "tariffChartPdf"]
+  .map(docByKey)
+  .filter((d) => d !== undefined)
+  .map((d) => ({ label: d.title, href: d.href }));
 
 export default function DepositoryPage() {
   return (
@@ -31,14 +35,7 @@ export default function DepositoryPage() {
       </Block>
       <Block id="documents" title="DP" accent="documents">
         <LinkPills
-          items={[
-            { label: "DP Investor Charter", href: "/investor-charter#depository-participant" },
-            pick("FESPL DP Account Opening Form"),
-            pick("Nomination Form for Demat Account"),
-            pick("CDSL SMS Alerts"),
-            pick("Rights and Obligations of Beneficial Owner"),
-            pick("DP Tariff Chart"),
-          ].map((d) => ("label" in d ? d : { label: d.title, href: d.href }))}
+          items={[{ label: "DP Investor Charter", href: "/investor-charter#depository-participant" }, ...dpForms]}
         />
       </Block>
     </ServiceDetail>

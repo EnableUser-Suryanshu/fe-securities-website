@@ -15,7 +15,7 @@ import { telHref } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact FE Securities Pvt. Ltd., 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001. Phone 011-23350670, mobile +91 88269 00414, WhatsApp +91 99103 34461, email fes@fesecurities.in.",
+    `Contact FE Securities Pvt. Ltd., 814 Arunachal Building, 19 Barakhamba Road, New Delhi 110001. Phone 011-23350670, mobile ${contact.mobile}, WhatsApp ${contact.whatsappDisplay}, email fes@fesecurities.in.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -90,7 +90,7 @@ export default function ContactPage() {
               <SmartLink href={contact.mobileHref} className="num font-medium text-ink hover:text-fe-blue">
                 {contact.mobile}
               </SmartLink>
-              <CopyButton value="+918826900414" label="mobile number" />
+              <CopyButton value={contact.mobileHref.replace("tel:", "")} label="mobile number" />
             </span>
             <SmartLink href={contact.whatsapp} className="link num mt-2 inline-block font-medium">
               WhatsApp us on {contact.whatsappDisplay}

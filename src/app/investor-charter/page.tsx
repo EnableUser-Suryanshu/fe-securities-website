@@ -31,7 +31,7 @@ import {
   depositoryComplaintProcess,
   exchangeComplaintTimelines,
 } from "@/lib/content/charter";
-import { brokerTimelines, dpDosDonts, dpResponsibilities, dpTimelines, investorRights } from "@/lib/investor";
+import { brokerTimelines, docByKey, dpDosDonts, dpResponsibilities, dpTimelines, investorRights } from "@/lib/investor";
 import { links } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -246,6 +246,9 @@ function DpCharter() {
   );
 }
 
+/** The broker charter PDF from the Links & downloads library, so a replacement uploaded there is linked here too. */
+const brokerCharterPdf = docByKey("brokerCharterPdf");
+
 export default function InvestorCharterPage() {
   return (
     <PageAnimations>
@@ -265,9 +268,11 @@ export default function InvestorCharterPage() {
         <ButtonLink href="/grievance-redressal" icon="arrow">
           Filing a complaint
         </ButtonLink>
-        <ButtonLink href="/documents/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf" variant="secondary">
-          Annexure A: Investor Charter (Stock Brokers)
-        </ButtonLink>
+        {brokerCharterPdf && (
+          <ButtonLink href={brokerCharterPdf.href} variant="secondary">
+            {brokerCharterPdf.title}
+          </ButtonLink>
+        )}
       </PageHeader>
       <SubNav group="investors" label="Investor pages" />
 

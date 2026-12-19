@@ -1,4 +1,5 @@
 import { DOCS, links } from "./site";
+import { cmsContent, type CmsLibrarySection } from "./cms-content";
 
 const WP = DOCS;
 
@@ -8,7 +9,9 @@ export type InvestorDoc = {
   title: string;
   href: string;
   category: DocCategory;
-  type: "PDF" | "ZIP" | "DOCX" | "Page" | "Portal";
+  type: "PDF" | "ZIP" | "DOC" | "DOCX" | "XLS" | "XLSX" | "Page" | "Portal";
+  /** Fixed name for entries other pages link to (shown as “used elsewhere” in the admin panel). */
+  key?: string;
 };
 
 export const docCategories: DocCategory[] = [
@@ -20,12 +23,12 @@ export const docCategories: DocCategory[] = [
 ];
 
 /** Every document and link listed on the original “Links”, footer and PMS pages. */
-export const documents: InvestorDoc[] = [
+export const defaultDocuments: InvestorDoc[] = [
   // Investor charter & rights
-  { title: "Investor Charter (Stock Brokers & Depository Participants)", href: links.investorCharterPage, category: "Investor Charter & Rights", type: "Page" },
-  { title: "Annexure A: Investor Charter (Stock Brokers)", href: `${WP}/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf`, category: "Investor Charter & Rights", type: "PDF" },
-  { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: links.pmsCharter, category: "Investor Charter & Rights", type: "PDF" },
-  { title: "Rights and Obligations of Beneficial Owner and Depository Participant", href: `${WP}/2026/12/RIGHT-AND-OBLIGATION-FORM.pdf`, category: "Investor Charter & Rights", type: "PDF" },
+  { title: "Investor Charter (Stock Brokers & Depository Participants)", href: links.investorCharterPage, category: "Investor Charter & Rights", type: "Page", key: "investorCharterPage" },
+  { title: "Annexure A: Investor Charter (Stock Brokers)", href: `${WP}/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf`, category: "Investor Charter & Rights", type: "PDF", key: "brokerCharterPdf" },
+  { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: links.pmsCharter, category: "Investor Charter & Rights", type: "PDF", key: "pmsCharter" },
+  { title: "Rights and Obligations of Beneficial Owner and Depository Participant", href: `${WP}/2026/12/RIGHT-AND-OBLIGATION-FORM.pdf`, category: "Investor Charter & Rights", type: "PDF", key: "rightsAndObligations" },
   { title: "Client Registration Documents in Vernacular Languages (NSE)", href: "https://www.nseindia.com/trade/members-client-registration-documents", category: "Investor Charter & Rights", type: "Portal" },
   { title: "Code of Conduct for Depositories", href: "https://www.wealthdiscovery.in/static/codeofconductfordepositories.pdf", category: "Investor Charter & Rights", type: "PDF" },
   { title: "Code of Conduct for Participants", href: "https://www.wealthdiscovery.in/static/codeofconductforparticipants.pdf", category: "Investor Charter & Rights", type: "PDF" },
@@ -37,70 +40,90 @@ export const documents: InvestorDoc[] = [
   { title: "PMLA Policies", href: `${WP}/2026/01/PMLA-POLCY-UPDATED-2025.pdf`, category: "Policies", type: "PDF" },
   { title: "Risk Management System Policy", href: `${WP}/2020/11/RISK-MANAGEMENT-SYSTEM-POLICY.pdf`, category: "Policies", type: "PDF" },
   { title: "Policy on Inactive / Dormant Accounts", href: `${WP}/2021/12/Policy-on-Inactive-dormant-accounts.pdf`, category: "Policies", type: "PDF" },
-  { title: "Policy for Voluntary Freezing of Clients’ Online Access", href: links.freezingPolicyPdf, category: "Policies", type: "PDF" },
-  { title: "Terms and Conditions Policy", href: links.termsPolicyPdf, category: "Policies", type: "PDF" },
+  { title: "Policy for Voluntary Freezing of Clients’ Online Access", href: links.freezingPolicyPdf, category: "Policies", type: "PDF", key: "freezingPolicyPdf" },
+  { title: "Terms and Conditions Policy", href: links.termsPolicyPdf, category: "Policies", type: "PDF", key: "termsPolicyPdf" },
   { title: "Exchange Guidelines on Margin Collection", href: `${WP}/2020/11/NSE-guideline-margincollection.pdf`, category: "Policies", type: "PDF" },
-  { title: "Monitoring of Collateral at Client Level", href: `${WP}/2021/10/Monitoring-of-collateral-at-client-level.pdf`, category: "Policies", type: "PDF" },
-  { title: "SOP for Operation of Accounts in Case of an Incapacitated Investor", href: links.incapacitatedSopPdf, category: "Policies", type: "PDF" },
-  { title: "KYC Validation Process", href: links.kycValidationPdf, category: "Policies", type: "PDF" },
-  { title: "Privacy Policy", href: links.privacyPage, category: "Policies", type: "Page" },
-  { title: "Terms of Use", href: links.termsPage, category: "Policies", type: "Page" },
-  { title: "Website Policy", href: links.websitePolicyPage, category: "Policies", type: "Page" },
+  { title: "Monitoring of Collateral at Client Level", href: `${WP}/2021/10/Monitoring-of-collateral-at-client-level.pdf`, category: "Policies", type: "PDF", key: "collateralMonitoring" },
+  { title: "SOP for Operation of Accounts in Case of an Incapacitated Investor", href: links.incapacitatedSopPdf, category: "Policies", type: "PDF", key: "incapacitatedSopPdf" },
+  { title: "KYC Validation Process", href: links.kycValidationPdf, category: "Policies", type: "PDF", key: "kycValidationPdf" },
+  { title: "Privacy Policy", href: links.privacyPage, category: "Policies", type: "Page", key: "privacyPage" },
+  { title: "Terms of Use", href: links.termsPage, category: "Policies", type: "Page", key: "termsPage" },
+  { title: "Website Policy", href: links.websitePolicyPage, category: "Policies", type: "Page", key: "websitePolicyPage" },
 
   // Disclosures
-  { title: "Risk Disclosures on Derivatives", href: links.riskDerivativesPdf, category: "Disclosures", type: "PDF" },
-  { title: "PMS Disclosure Document", href: links.pmsDisclosure, category: "Disclosures", type: "PDF" },
-  { title: "Annexure D – Accredited Investor Framework", href: links.pmsAccredited, category: "Disclosures", type: "PDF" },
+  { title: "Risk Disclosures on Derivatives", href: links.riskDerivativesPdf, category: "Disclosures", type: "PDF", key: "riskDerivativesPdf" },
+  { title: "PMS Disclosure Document", href: links.pmsDisclosure, category: "Disclosures", type: "PDF", key: "pmsDisclosure" },
+  { title: "Annexure D – Accredited Investor Framework", href: links.pmsAccredited, category: "Disclosures", type: "PDF", key: "pmsAccredited" },
   { title: "Attention Investors", href: `${WP}/2021/12/Attention-Investors-1.pdf`, category: "Disclosures", type: "PDF" },
   { title: "SEBI Circular: Flashing a Link to SCORES on Demat Dashboards", href: `${WP}/2020/09/SEBI-CIRCULAR-26032018.pdf`, category: "Disclosures", type: "PDF" },
   { title: "SEBI Guidelines: Arbitration Mechanism", href: `${WP}/2020/09/Arbitration-Mechanism-in-Stock-Mkt..pdf`, category: "Disclosures", type: "PDF" },
   { title: "SEBI Guidelines: Arbitration Mechanism in Stock Market (Annexure I)", href: `${WP}/2020/09/Annexure-I.pdf`, category: "Disclosures", type: "PDF" },
-  { title: "Disclaimer", href: links.disclaimerPage, category: "Disclosures", type: "Page" },
-  { title: "Disclosure", href: links.disclosurePage, category: "Disclosures", type: "Page" },
+  { title: "Disclaimer", href: links.disclaimerPage, category: "Disclosures", type: "Page", key: "disclaimerPage" },
+  { title: "Disclosure", href: links.disclosurePage, category: "Disclosures", type: "Page", key: "disclosurePage" },
 
   // Forms & KYC
-  { title: "Account opening procedure", href: links.accountOpeningPdf, category: "Forms & KYC", type: "PDF" },
-  { title: "KRA Form, Individual (CVL)", href: `${WP}/2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "KRA Form, Corporate & HUF (CVL)", href: `${WP}/2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "Central KYC Form, Individual", href: `${WP}/2020/11/INDIVIDUAL-1.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "FATCA & CRS, Individual", href: `${WP}/2020/11/FATCA-INDVL.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "FATCA & CRS, Company", href: `${WP}/2020/11/FATCA-CO.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "FATCA & CRS, HUF", href: `${WP}/2020/11/FATCA-HUF.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "FESPL DP Account Opening Form", href: `${WP}/2026/05/ACCOUNT-OPENING-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
+  { title: "Account opening procedure", href: links.accountOpeningPdf, category: "Forms & KYC", type: "PDF", key: "accountOpeningPdf" },
+  { title: "KRA Form, Individual (CVL)", href: `${WP}/2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "kraIndividual" },
+  { title: "KRA Form, Corporate & HUF (CVL)", href: `${WP}/2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "kraNonIndividual" },
+  { title: "Central KYC Form, Individual", href: `${WP}/2020/11/INDIVIDUAL-1.zip`, category: "Forms & KYC", type: "ZIP", key: "ckycIndividual" },
+  { title: "FATCA & CRS, Individual", href: `${WP}/2020/11/FATCA-INDVL.zip`, category: "Forms & KYC", type: "ZIP", key: "fatcaIndividual" },
+  { title: "FATCA & CRS, Company", href: `${WP}/2020/11/FATCA-CO.zip`, category: "Forms & KYC", type: "ZIP", key: "fatcaCompany" },
+  { title: "FATCA & CRS, HUF", href: `${WP}/2020/11/FATCA-HUF.zip`, category: "Forms & KYC", type: "ZIP", key: "fatcaHuf" },
+  { title: "FESPL DP Account Opening Form", href: `${WP}/2026/05/ACCOUNT-OPENING-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "dpAccountOpeningForm" },
   // Latest SEBI nomination format (Annexure-A, with the Annexure-B opt-out declaration) and the CDSL SMS alerts form, December 2026.
-  { title: "Nomination Form for Demat Account and MF Folios", href: `${WP}/2026/12/NOMINATION-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "CDSL SMS Alerts Registration / Modification Form", href: `${WP}/2026/12/SMS-ALERTS-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "SARAL Account Opening Form", href: `${WP}/2026/06/NEW-SARAL-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "KYC Annexure 2.1, NRI", href: `${WP}/2020/11/Kyc-Annexure-2.1-NRI.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "Aadhaar Consent", href: `${WP}/2020/11/AADHAAR-CONSENT.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "FESPL Trading Account Opening Form", href: `${WP}/2021/10/FESPL-TRADING-ACCOUNT-OPEN-FORM.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "KYC Mandatory Documents", href: `${WP}/2021/12/KYC-MANDATORY-DOCUMENTS.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "Revalidation Format (FES 17-2-20)", href: `${WP}/2020/11/Revalidation-Format-FES-17-2-20.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "Change of DP and Bank Details", href: `${WP}/2020/11/Change-of-DP-and-Bank-details.zip`, category: "Forms & KYC", type: "ZIP" },
-  { title: "Trading Account Closure", href: `${WP}/2020/11/TRADING-ACCOUNT-CLOSURE.pdf`, category: "Forms & KYC", type: "PDF" },
-  { title: "Request for Freezing", href: links.freezingRequestPdf, category: "Forms & KYC", type: "PDF" },
-  { title: "DP Tariff Chart", href: links.tariffChartPdf, category: "Forms & KYC", type: "PDF" },
+  { title: "Nomination Form for Demat Account and MF Folios", href: `${WP}/2026/12/NOMINATION-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "nominationForm" },
+  { title: "CDSL SMS Alerts Registration / Modification Form", href: `${WP}/2026/12/SMS-ALERTS-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "smsAlertsForm" },
+  { title: "SARAL Account Opening Form", href: `${WP}/2026/06/NEW-SARAL-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "saralForm" },
+  { title: "KYC Annexure 2.1, NRI", href: `${WP}/2020/11/Kyc-Annexure-2.1-NRI.pdf`, category: "Forms & KYC", type: "PDF", key: "kycAnnexureNri" },
+  { title: "Aadhaar Consent", href: `${WP}/2020/11/AADHAAR-CONSENT.zip`, category: "Forms & KYC", type: "ZIP", key: "aadhaarConsent" },
+  { title: "FESPL Trading Account Opening Form", href: `${WP}/2021/10/FESPL-TRADING-ACCOUNT-OPEN-FORM.pdf`, category: "Forms & KYC", type: "PDF", key: "tradingAccountOpeningForm" },
+  { title: "KYC Mandatory Documents", href: `${WP}/2021/12/KYC-MANDATORY-DOCUMENTS.pdf`, category: "Forms & KYC", type: "PDF", key: "kycMandatoryDocuments" },
+  { title: "Revalidation Format (FES 17-2-20)", href: `${WP}/2020/11/Revalidation-Format-FES-17-2-20.pdf`, category: "Forms & KYC", type: "PDF", key: "revalidationFormat" },
+  { title: "Change of DP and Bank Details", href: `${WP}/2020/11/Change-of-DP-and-Bank-details.zip`, category: "Forms & KYC", type: "ZIP", key: "changeOfDpBankDetails" },
+  { title: "Trading Account Closure", href: `${WP}/2020/11/TRADING-ACCOUNT-CLOSURE.pdf`, category: "Forms & KYC", type: "PDF", key: "tradingAccountClosure" },
+  { title: "Request for Freezing", href: links.freezingRequestPdf, category: "Forms & KYC", type: "PDF", key: "freezingRequestPdf" },
+  { title: "DP Tariff Chart", href: links.tariffChartPdf, category: "Forms & KYC", type: "PDF", key: "tariffChartPdf" },
 
   // Regulators & portals
   { title: "SEBI", href: "https://www.sebi.gov.in/", category: "Regulators & Portals", type: "Portal" },
   { title: "NSE", href: "https://www.nseindia.com", category: "Regulators & Portals", type: "Portal" },
   { title: "BSE", href: "https://www.bseindia.com", category: "Regulators & Portals", type: "Portal" },
   { title: "CDSL", href: "https://www.cdslindia.com", category: "Regulators & Portals", type: "Portal" },
-  { title: "SEBI SCORES", href: links.scores, category: "Regulators & Portals", type: "Portal" },
-  { title: "SMART ODR Portal", href: links.odr, category: "Regulators & Portals", type: "Portal" },
+  { title: "SEBI SCORES", href: links.scores, category: "Regulators & Portals", type: "Portal", key: "scores" },
+  { title: "SMART ODR Portal", href: links.odr, category: "Regulators & Portals", type: "Portal", key: "odr" },
   { title: "NSE Investor Protection", href: "https://www1.nseindia.com/invest/content/defaulters_committee.htm", category: "Regulators & Portals", type: "Portal" },
   { title: "Rajiv Gandhi Equity Savings Scheme (RGESS)", href: "https://ww1.cdslindia.com/investors/RgessBenefitsNew.aspx", category: "Regulators & Portals", type: "Portal" },
-  { title: "Check Client Collateral Details (NSE)", href: links.clientCollateral, category: "Regulators & Portals", type: "Portal" },
-  { title: "CDSL e-Voting", href: links.cdslEvoting, category: "Regulators & Portals", type: "Portal" },
-  { title: "NSDL e-Voting", href: links.nsdlEvoting, category: "Regulators & Portals", type: "Portal" },
+  { title: "Check Client Collateral Details (NSE)", href: links.clientCollateral, category: "Regulators & Portals", type: "Portal", key: "clientCollateral" },
+  { title: "CDSL e-Voting", href: links.cdslEvoting, category: "Regulators & Portals", type: "Portal", key: "cdslEvoting" },
+  { title: "NSDL e-Voting", href: links.nsdlEvoting, category: "Regulators & Portals", type: "Portal", key: "nsdlEvoting" },
   { title: "CDSL List of Depository Participants", href: "https://www.cdslindia.com/DP/dplist.aspx", category: "Regulators & Portals", type: "Portal" },
-  { title: "Vigilance Awareness Week 2025", href: links.vigilance, category: "Regulators & Portals", type: "Portal" },
+  { title: "Vigilance Awareness Week 2025", href: links.vigilance, category: "Regulators & Portals", type: "Portal", key: "vigilance" },
 ];
+const LIBRARY_CATEGORY: Record<CmsLibrarySection, DocCategory> = {
+  charter: "Investor Charter & Rights",
+  policies: "Policies",
+  disclosures: "Disclosures",
+  forms: "Forms & KYC",
+  portals: "Regulators & Portals",
+};
+
+/** The library as published in the admin panel (Links & downloads), or the list above until it is set up there. */
+export const documents: InvestorDoc[] = cmsContent.library
+  ? (Object.keys(LIBRARY_CATEGORY) as CmsLibrarySection[]).flatMap((s) =>
+      (cmsContent.library?.[s] ?? []).map((d) => ({ ...d, category: LIBRARY_CATEGORY[s], type: d.type as InvestorDoc["type"] })),
+    )
+  : defaultDocuments;
+
+/** A library entry other pages link to, by its fixed key. Undefined if it was removed in the admin panel. */
+export function docByKey(key: string): InvestorDoc | undefined {
+  return documents.find((d) => d.key === key);
+}
+
 
 export type MonthlyReport = { label: string; href: string };
 
 /** Stock broker / DP investor complaint data, as published monthly. */
-export const brokerComplaints: { year: string; reports: MonthlyReport[] }[] = [
+export const defaultBrokerComplaints: { year: string; reports: MonthlyReport[] }[] = [
   { year: "2023", reports: [{ label: "Dec", href: `${WP}/2024/01/DECEMBER-2023.pdf` }] },
   {
     year: "2024",
@@ -153,7 +176,7 @@ export const brokerComplaints: { year: string; reports: MonthlyReport[] }[] = [
 ];
 
 /** PMS — Annexure B investor complaint data. */
-export const pmsComplaints: { year: string; reports: MonthlyReport[] }[] = [
+export const defaultPmsComplaints: { year: string; reports: MonthlyReport[] }[] = [
   {
     year: "2025",
     reports: [
@@ -184,6 +207,10 @@ export const pmsComplaints: { year: string; reports: MonthlyReport[] }[] = [
     ],
   },
 ];
+/** Monthly reports as published in the admin panel, or the lists above until they are set up there. */
+export const brokerComplaints: { year: string; reports: MonthlyReport[] }[] = cmsContent.brokerComplaints ?? defaultBrokerComplaints;
+export const pmsComplaints: { year: string; reports: MonthlyReport[] }[] = cmsContent.pmsComplaints ?? defaultPmsComplaints;
+
 
 /** “Advisory for Investors” — official text. */
 export const advisory = [
@@ -341,7 +368,7 @@ export const disclosureText = [
 /* ------------------------------------------------------------------ */
 
 /** fesecurities.in/notices: “Important Client Information” bulletins and client letters. */
-export const noticeBoard = {
+export const defaultNoticeBoard: { bulletins: string[]; letters: { title: string; body: string[]; signedBy?: string }[] } = {
   bulletins: [
     "Due to amalgamation, SYNB IFSC will not exist from 01.04.2021. Please get NEW IFSC from CANARA BANK and advise us.",
     "Prevent unauthorised transactions in your account – Update your Mobile numbers/Email IDs with your stock broker / DP. Receive information of your transactions directly from Exchange / Depository on your Mobile/Email at the end of the day.",
@@ -371,7 +398,24 @@ export const noticeBoard = {
       signedBy: "Ajai Bahadur",
     },
   ],
-} as const;
+};
+
+/** Notices and letters as published in the admin panel (Notices & announcements). */
+export const noticeBoard = {
+  bulletins: cmsContent.notices?.bulletins ?? defaultNoticeBoard.bulletins,
+  letters: cmsContent.notices?.letters ?? defaultNoticeBoard.letters,
+};
+
+/** Short forms of the official “Attention investors” notices, rotating in the bar at the top of every page. */
+export const defaultAnnouncements: { text: string; cta: string; href: string }[] = [
+  { text: "Pay 20% upfront margin of the transaction value to trade in the cash market segment.", cta: "Notices", href: "/notices" },
+  { text: "KYC is a one-time exercise while dealing in securities markets.", cta: "KYC validation", href: "/kyc-validation" },
+  { text: "Update your mobile number with your Depository Participant to receive CDSL alerts the same day.", cta: "Notices", href: "/notices" },
+  { text: "No need to issue cheques while subscribing to an IPO.", cta: "IPO Applications", href: "/services/ipo" },
+  { text: "Open your demat and trading account online with e-KYC.", cta: "Open an account", href: links.openAccount },
+];
+
+export const announcements = cmsContent.notices?.announcements ?? defaultAnnouncements;
 
 /** “Process to Verify KYC Details (Email and Mobile Number) Registered with KRA”. */
 export const kycProcess = {

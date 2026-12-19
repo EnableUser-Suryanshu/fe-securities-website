@@ -1,0 +1,681 @@
+{
+  "library": {
+    "charter": [
+      {
+        "title": "Investor Charter (Stock Brokers & Depository Participants)",
+        "href": "/investor-charter",
+        "type": "Page",
+        "key": "investorCharterPage"
+      },
+      {
+        "title": "Annexure A: Investor Charter (Stock Brokers)",
+        "href": "/documents/2022/06/Annexure-A-Investor-charter-stock-brokers.pdf",
+        "type": "PDF",
+        "key": "brokerCharterPdf"
+      },
+      {
+        "title": "Annexure A – Investor Charter in respect of Portfolio Management Services",
+        "href": "/documents/2025/06/Annexure-A-Investor-Charter-in-Respect-of-Portfolio-Management-Services.pdf",
+        "type": "PDF",
+        "key": "pmsCharter"
+      },
+      {
+        "title": "Rights and Obligations of Beneficial Owner and Depository Participant",
+        "href": "/documents/2026/12/RIGHT-AND-OBLIGATION-FORM.pdf",
+        "type": "PDF",
+        "key": "rightsAndObligations"
+      },
+      {
+        "title": "Client Registration Documents in Vernacular Languages (NSE)",
+        "href": "https://www.nseindia.com/trade/members-client-registration-documents",
+        "type": "Portal"
+      },
+      {
+        "title": "Code of Conduct for Depositories",
+        "href": "https://www.wealthdiscovery.in/static/codeofconductfordepositories.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Code of Conduct for Participants",
+        "href": "https://www.wealthdiscovery.in/static/codeofconductforparticipants.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "CDSL IPF Policy",
+        "href": "https://www.cdslindia.com/downloads/Investors/FAQs/CDSL%20IPF%20Policy.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "CDSL IPF Policy FAQ",
+        "href": "https://www.cdslindia.com/downloads/Investors/FAQs/CDSL%20IPF%20Policy%20FAQ.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Depository Investor Charter, services and grievance mechanism (NSDL)",
+        "href": "https://nsdl.co.in/downloadables/pdf/Investor_Charter_link.pdf",
+        "type": "PDF"
+      }
+    ],
+    "policies": [
+      {
+        "title": "PMLA Policies",
+        "href": "/documents/2026/01/PMLA-POLCY-UPDATED-2025.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Risk Management System Policy",
+        "href": "/documents/2020/11/RISK-MANAGEMENT-SYSTEM-POLICY.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Policy on Inactive / Dormant Accounts",
+        "href": "/documents/2021/12/Policy-on-Inactive-dormant-accounts.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Policy for Voluntary Freezing of Clients’ Online Access",
+        "href": "/documents/2024/07/Policy-for-voluntary-freezing-of-clients-online-access.pdf",
+        "type": "PDF",
+        "key": "freezingPolicyPdf"
+      },
+      {
+        "title": "Terms and Conditions Policy",
+        "href": "/documents/2022/10/fes_Terms-Conditions-Policy.pdf",
+        "type": "PDF",
+        "key": "termsPolicyPdf"
+      },
+      {
+        "title": "Exchange Guidelines on Margin Collection",
+        "href": "/documents/2020/11/NSE-guideline-margincollection.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Monitoring of Collateral at Client Level",
+        "href": "/documents/2021/10/Monitoring-of-collateral-at-client-level.pdf",
+        "type": "PDF",
+        "key": "collateralMonitoring"
+      },
+      {
+        "title": "SOP for Operation of Accounts in Case of an Incapacitated Investor",
+        "href": "/documents/2026/01/Nomination-SOP-Final-2-8-1.pdf",
+        "type": "PDF",
+        "key": "incapacitatedSopPdf"
+      },
+      {
+        "title": "KYC Validation Process",
+        "href": "/documents/2024/06/KYC-Validation-Process.pdf",
+        "type": "PDF",
+        "key": "kycValidationPdf"
+      },
+      {
+        "title": "Privacy Policy",
+        "href": "/privacy-policy",
+        "type": "Page",
+        "key": "privacyPage"
+      },
+      {
+        "title": "Terms of Use",
+        "href": "/terms-of-use",
+        "type": "Page",
+        "key": "termsPage"
+      },
+      {
+        "title": "Website Policy",
+        "href": "/website-policy",
+        "type": "Page",
+        "key": "websitePolicyPage"
+      }
+    ],
+    "disclosures": [
+      {
+        "title": "Risk Disclosures on Derivatives",
+        "href": "/documents/2024/06/RISK-DISCLOSURES-ON-DERIVATIVES.pdf",
+        "type": "PDF",
+        "key": "riskDerivativesPdf"
+      },
+      {
+        "title": "PMS Disclosure Document",
+        "href": "/documents/2025/11/PMS-Disclosure-documents-1.pdf",
+        "type": "PDF",
+        "key": "pmsDisclosure"
+      },
+      {
+        "title": "Annexure D – Accredited Investor Framework",
+        "href": "/documents/2025/06/Annexure-D-Accredited-Investor-Framework-1.pdf",
+        "type": "PDF",
+        "key": "pmsAccredited"
+      },
+      {
+        "title": "Attention Investors",
+        "href": "/documents/2021/12/Attention-Investors-1.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "SEBI Circular: Flashing a Link to SCORES on Demat Dashboards",
+        "href": "/documents/2020/09/SEBI-CIRCULAR-26032018.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "SEBI Guidelines: Arbitration Mechanism",
+        "href": "/documents/2020/09/Arbitration-Mechanism-in-Stock-Mkt..pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "SEBI Guidelines: Arbitration Mechanism in Stock Market (Annexure I)",
+        "href": "/documents/2020/09/Annexure-I.pdf",
+        "type": "PDF"
+      },
+      {
+        "title": "Disclaimer",
+        "href": "/disclaimer",
+        "type": "Page",
+        "key": "disclaimerPage"
+      },
+      {
+        "title": "Disclosure",
+        "href": "/disclosure",
+        "type": "Page",
+        "key": "disclosurePage"
+      }
+    ],
+    "forms": [
+      {
+        "title": "Account opening procedure",
+        "href": "/documents/2025/01/Procedure-for-account-opening.pdf",
+        "type": "PDF",
+        "key": "accountOpeningPdf"
+      },
+      {
+        "title": "KRA Form, Individual (CVL)",
+        "href": "/documents/2026/05/CVL-KRA-INDIVIDUAL-FORM.pdf",
+        "type": "PDF",
+        "key": "kraIndividual"
+      },
+      {
+        "title": "KRA Form, Corporate & HUF (CVL)",
+        "href": "/documents/2026/05/CVL-KRA-NON-INDIVIDUAL-FORM.pdf",
+        "type": "PDF",
+        "key": "kraNonIndividual"
+      },
+      {
+        "title": "Central KYC Form, Individual",
+        "href": "/documents/2020/11/INDIVIDUAL-1.zip",
+        "type": "ZIP",
+        "key": "ckycIndividual"
+      },
+      {
+        "title": "FATCA & CRS, Individual",
+        "href": "/documents/2020/11/FATCA-INDVL.zip",
+        "type": "ZIP",
+        "key": "fatcaIndividual"
+      },
+      {
+        "title": "FATCA & CRS, Company",
+        "href": "/documents/2020/11/FATCA-CO.zip",
+        "type": "ZIP",
+        "key": "fatcaCompany"
+      },
+      {
+        "title": "FATCA & CRS, HUF",
+        "href": "/documents/2020/11/FATCA-HUF.zip",
+        "type": "ZIP",
+        "key": "fatcaHuf"
+      },
+      {
+        "title": "FESPL DP Account Opening Form",
+        "href": "/documents/2026/05/ACCOUNT-OPENING-FORM.pdf",
+        "type": "PDF",
+        "key": "dpAccountOpeningForm"
+      },
+      {
+        "title": "Nomination Form for Demat Account and MF Folios",
+        "href": "/documents/2026/12/NOMINATION-FORM.pdf",
+        "type": "PDF",
+        "key": "nominationForm"
+      },
+      {
+        "title": "CDSL SMS Alerts Registration / Modification Form",
+        "href": "/documents/2026/12/SMS-ALERTS-FORM.pdf",
+        "type": "PDF",
+        "key": "smsAlertsForm"
+      },
+      {
+        "title": "SARAL Account Opening Form",
+        "href": "/documents/2026/06/NEW-SARAL-FORM.pdf",
+        "type": "PDF",
+        "key": "saralForm"
+      },
+      {
+        "title": "KYC Annexure 2.1, NRI",
+        "href": "/documents/2020/11/Kyc-Annexure-2.1-NRI.pdf",
+        "type": "PDF",
+        "key": "kycAnnexureNri"
+      },
+      {
+        "title": "Aadhaar Consent",
+        "href": "/documents/2020/11/AADHAAR-CONSENT.zip",
+        "type": "ZIP",
+        "key": "aadhaarConsent"
+      },
+      {
+        "title": "FESPL Trading Account Opening Form",
+        "href": "/documents/2021/10/FESPL-TRADING-ACCOUNT-OPEN-FORM.pdf",
+        "type": "PDF",
+        "key": "tradingAccountOpeningForm"
+      },
+      {
+        "title": "KYC Mandatory Documents",
+        "href": "/documents/2021/12/KYC-MANDATORY-DOCUMENTS.pdf",
+        "type": "PDF",
+        "key": "kycMandatoryDocuments"
+      },
+      {
+        "title": "Revalidation Format (FES 17-2-20)",
+        "href": "/documents/2020/11/Revalidation-Format-FES-17-2-20.pdf",
+        "type": "PDF",
+        "key": "revalidationFormat"
+      },
+      {
+        "title": "Change of DP and Bank Details",
+        "href": "/documents/2020/11/Change-of-DP-and-Bank-details.zip",
+        "type": "ZIP",
+        "key": "changeOfDpBankDetails"
+      },
+      {
+        "title": "Trading Account Closure",
+        "href": "/documents/2020/11/TRADING-ACCOUNT-CLOSURE.pdf",
+        "type": "PDF",
+        "key": "tradingAccountClosure"
+      },
+      {
+        "title": "Request for Freezing",
+        "href": "/documents/2024/08/Request-for-freezing.pdf",
+        "type": "PDF",
+        "key": "freezingRequestPdf"
+      },
+      {
+        "title": "DP Tariff Chart",
+        "href": "/documents/2026/05/TARIFF-CHART.pdf",
+        "type": "PDF",
+        "key": "tariffChartPdf"
+      }
+    ],
+    "portals": [
+      {
+        "title": "SEBI",
+        "href": "https://www.sebi.gov.in/",
+        "type": "Portal"
+      },
+      {
+        "title": "NSE",
+        "href": "https://www.nseindia.com",
+        "type": "Portal"
+      },
+      {
+        "title": "BSE",
+        "href": "https://www.bseindia.com",
+        "type": "Portal"
+      },
+      {
+        "title": "CDSL",
+        "href": "https://www.cdslindia.com",
+        "type": "Portal"
+      },
+      {
+        "title": "SEBI SCORES",
+        "href": "https://scores.sebi.gov.in/",
+        "type": "Portal",
+        "key": "scores"
+      },
+      {
+        "title": "SMART ODR Portal",
+        "href": "https://smartodr.in/login",
+        "type": "Portal",
+        "key": "odr"
+      },
+      {
+        "title": "NSE Investor Protection",
+        "href": "https://www1.nseindia.com/invest/content/defaulters_committee.htm",
+        "type": "Portal"
+      },
+      {
+        "title": "Rajiv Gandhi Equity Savings Scheme (RGESS)",
+        "href": "https://ww1.cdslindia.com/investors/RgessBenefitsNew.aspx",
+        "type": "Portal"
+      },
+      {
+        "title": "Check Client Collateral Details (NSE)",
+        "href": "https://investorhelpline.nseindia.com/ClientCollateral/welcomeCLUser",
+        "type": "Portal",
+        "key": "clientCollateral"
+      },
+      {
+        "title": "CDSL e-Voting",
+        "href": "https://evoting.cdslindia.com/Evoting/EvotingLogin",
+        "type": "Portal",
+        "key": "cdslEvoting"
+      },
+      {
+        "title": "NSDL e-Voting",
+        "href": "https://www.evoting.nsdl.com/",
+        "type": "Portal",
+        "key": "nsdlEvoting"
+      },
+      {
+        "title": "CDSL List of Depository Participants",
+        "href": "https://www.cdslindia.com/DP/dplist.aspx",
+        "type": "Portal"
+      },
+      {
+        "title": "Vigilance Awareness Week 2025",
+        "href": "https://pledge.mygov.in/cvc/",
+        "type": "Portal",
+        "key": "vigilance"
+      }
+    ]
+  },
+  "brokerComplaints": [
+    {
+      "year": "2023",
+      "reports": [
+        {
+          "label": "Dec",
+          "href": "/documents/2024/01/DECEMBER-2023.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "reports": [
+        {
+          "label": "Jan",
+          "href": "/documents/2024/03/January-2024.pdf"
+        },
+        {
+          "label": "Feb",
+          "href": "/documents/2024/03/February-2024.pdf"
+        },
+        {
+          "label": "Mar",
+          "href": "/documents/2024/04/March_20241.pdf"
+        },
+        {
+          "label": "Apr",
+          "href": "/documents/2024/05/April-2024.pdf"
+        },
+        {
+          "label": "May",
+          "href": "/documents/2024/08/May-2024.pdf"
+        },
+        {
+          "label": "Jun",
+          "href": "/documents/2024/08/June-2024.pdf"
+        },
+        {
+          "label": "Jul",
+          "href": "/documents/2024/09/July-2024.pdf"
+        },
+        {
+          "label": "Aug",
+          "href": "/documents/2024/09/August-2024.pdf"
+        },
+        {
+          "label": "Sep",
+          "href": "/documents/2024/12/Sept-2024.pdf"
+        },
+        {
+          "label": "Oct",
+          "href": "/documents/2024/12/Oct-2024.pdf"
+        },
+        {
+          "label": "Nov",
+          "href": "/documents/2024/12/Nov-2024.pdf"
+        },
+        {
+          "label": "Dec",
+          "href": "/documents/2025/01/DEC-2024.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "reports": [
+        {
+          "label": "Jan",
+          "href": "/documents/2025/03/JAN-2025.pdf"
+        },
+        {
+          "label": "Feb",
+          "href": "/documents/2025/03/FEB-2025.pdf"
+        },
+        {
+          "label": "Mar",
+          "href": "/documents/2025/06/March-2025.pdf"
+        },
+        {
+          "label": "Apr",
+          "href": "/documents/2025/06/April-2025-.pdf"
+        },
+        {
+          "label": "May",
+          "href": "/documents/2025/06/May-2025.pdf"
+        },
+        {
+          "label": "Jun",
+          "href": "/documents/2025/08/JUNE-2025.pdf"
+        },
+        {
+          "label": "Jul",
+          "href": "/documents/2025/08/JULY-2025.pdf"
+        },
+        {
+          "label": "Aug",
+          "href": "/documents/2025/09/AUG-2025.pdf"
+        },
+        {
+          "label": "Sep",
+          "href": "/documents/2025/11/September-2025-1.pdf"
+        },
+        {
+          "label": "Oct",
+          "href": "/documents/2025/11/October-2025-1.pdf"
+        },
+        {
+          "label": "Nov",
+          "href": "/documents/2025/12/NOVEMBER-2025.pdf"
+        },
+        {
+          "label": "Dec",
+          "href": "/documents/2026/01/DECEMBER-2025.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "reports": [
+        {
+          "label": "Jan",
+          "href": "/documents/2026/02/JANUARY-2026-1.pdf"
+        },
+        {
+          "label": "Feb",
+          "href": "/documents/2026/04/FEBURARY-2026.docx"
+        },
+        {
+          "label": "Mar",
+          "href": "/documents/2026/04/MARCH-2026-1.docx"
+        },
+        {
+          "label": "Apr",
+          "href": "/documents/2026/05/APRIL-2026.pdf"
+        },
+        {
+          "label": "Jun",
+          "href": "/documents/2026/07/JUNE-2026.pdf"
+        },
+        {
+          "label": "Jul",
+          "href": "/documents/2026/08/JULY-2026.pdf"
+        },
+        {
+          "label": "Aug",
+          "href": "/documents/2026/09/AUG-2026.pdf"
+        },
+        {
+          "label": "Sep",
+          "href": "/documents/2026/11/SEP-2026.pdf"
+        },
+        {
+          "label": "Oct",
+          "href": "/documents/2026/11/OCTOBER-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "pmsComplaints": [
+    {
+      "year": "2025",
+      "reports": [
+        {
+          "label": "Mar",
+          "href": "/documents/2025/06/PMS-MARCH-2025-.pdf"
+        },
+        {
+          "label": "Apr",
+          "href": "/documents/2025/06/PMS-APRIL-2025.pdf"
+        },
+        {
+          "label": "May",
+          "href": "/documents/2025/06/PMS-MAY-2025.pdf"
+        },
+        {
+          "label": "Jun",
+          "href": "/documents/2025/08/PMS-JUNE-2025.pdf"
+        },
+        {
+          "label": "Jul",
+          "href": "/documents/2025/08/PMS-JULY-2025.pdf"
+        },
+        {
+          "label": "Aug",
+          "href": "/documents/2025/09/PMS-AUGUST-2025.pdf"
+        },
+        {
+          "label": "Sep",
+          "href": "/documents/2025/11/PMS-September-2025.pdf"
+        },
+        {
+          "label": "Oct",
+          "href": "/documents/2025/11/PMS-October-2025.pdf"
+        },
+        {
+          "label": "Nov",
+          "href": "/documents/2025/12/PMS-November-2025.pdf"
+        },
+        {
+          "label": "Dec",
+          "href": "/documents/2026/01/PMS-DECEMBER-2025.pdf"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "reports": [
+        {
+          "label": "Jan",
+          "href": "/documents/2026/02/PMS-JANUARY-2026.pdf"
+        },
+        {
+          "label": "Feb",
+          "href": "/documents/2026/04/PMS-FEBRUARY-2026.docx"
+        },
+        {
+          "label": "Mar",
+          "href": "/documents/2026/04/PMS-MARCH-2026.docx"
+        },
+        {
+          "label": "Apr",
+          "href": "/documents/2026/05/PMS-APRIL-2026.pdf"
+        },
+        {
+          "label": "Jun",
+          "href": "/documents/2026/07/PMS-JUNE-2026.pdf"
+        },
+        {
+          "label": "Jul",
+          "href": "/documents/2026/08/PMS-JULY-2026.pdf"
+        },
+        {
+          "label": "Aug",
+          "href": "/documents/2026/09/PMS-AUG-2026.pdf"
+        },
+        {
+          "label": "Sep",
+          "href": "/documents/2026/11/PMS-SEP-2026.pdf"
+        },
+        {
+          "label": "Oct",
+          "href": "/documents/2026/11/PMS-OCT-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "notices": {
+    "announcements": [
+      {
+        "text": "Pay 20% upfront margin of the transaction value to trade in the cash market segment.",
+        "cta": "Notices",
+        "href": "/notices"
+      },
+      {
+        "text": "KYC is a one-time exercise while dealing in securities markets.",
+        "cta": "KYC validation",
+        "href": "/kyc-validation"
+      },
+      {
+        "text": "Update your mobile number with your Depository Participant to receive CDSL alerts the same day.",
+        "cta": "Notices",
+        "href": "/notices"
+      },
+      {
+        "text": "No need to issue cheques while subscribing to an IPO.",
+        "cta": "IPO Applications",
+        "href": "/services/ipo"
+      },
+      {
+        "text": "Open your demat and trading account online with e-KYC.",
+        "cta": "Open an account",
+        "href": "https://ekyc.fesecurities.in/"
+      }
+    ],
+    "bulletins": [
+      "Due to amalgamation, SYNB IFSC will not exist from 01.04.2021. Please get NEW IFSC from CANARA BANK and advise us.",
+      "Prevent unauthorised transactions in your account – Update your Mobile numbers/Email IDs with your stock broker / DP. Receive information of your transactions directly from Exchange / Depository on your Mobile/Email at the end of the day.",
+      "KYC is one time exercise while dealing in securities markets – once KYC is done through a SEBI registered intermediary (broker, DP etc.), you need not undergo the same process again when you approach another intermediary.",
+      "No need to issue cheques by investors while subscribing to IPO under ASBA System. Just write the bank account number and sign in the application form to authorise your bank to make payment in case of allotment. No worries for refund as the money remains in investor’s account.",
+      "Stock Brokers can accept securities as margin from clients only by way of pledge in the depository system w.e.f. September 1, 2020.",
+      "Pay minimum 20% upfront margin of the transaction value to trade in cash market segment.",
+      "Update your mobile number & email Id with your stock broker/depository participant and receive OTP directly from depository on your email id and/or mobile number to create pledge.",
+      "Please refer to the Exchange’s Frequently Asked Questions (FAQs) issued vide circular reference NSE/INSP/45191 dated July 31, 2020 and NSE/INSP/45534 dated August 31, 2020 and other guidelines issued from time to time in this regard.",
+      "Under new regulations, funds have to be received in brokers account before buy trade. Non hdfc bank holders will need to use EFT OR NEFT/RTGS. w.e.f. 01.12.2020"
+    ],
+    "letters": [
+      {
+        "title": "Access to your financial / transactions and depository account through our website",
+        "body": [
+          "As our office is on the Cloud Based Server, our Client / B.O. can access and view their own respective accounts through our website. This includes your own financial statement, scrip reports for transactions and also demat holdings/ transactions.",
+          "For your security, the password system is not being published and we request you to call our back office staff who will assist and guide you for first time set up. Please avail this facility which is a simple process, and will assist in keeping you updated."
+        ],
+        "signedBy": "Ajai Bahadur"
+      },
+      {
+        "title": "Induction of a Manager – Back Office",
+        "body": [
+          "This is to advise that Sh. Anil Kumar has joined and will coordinate the Back Office Operations. He is well experienced in the back office functions and is available in addition to existing staff.",
+          "He can be contacted at our usual office nos: 23350670, 23350672. His mobile no. is 9810787578."
+        ],
+        "signedBy": "Ajai Bahadur"
+      }
+    ]
+  }
+}

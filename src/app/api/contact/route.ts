@@ -1,6 +1,7 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { contactSchema, type FieldErrors } from "@/lib/contact-schema";
+import { contact } from "@/lib/site";
 
 /**
  * Inquiry endpoint.
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           ok: false,
-          error: "Online enquiries are not connected yet. Please email fes@fesecurities.in or call 011-23350670 / +91 88269 00414.",
+          error: `Online enquiries are not connected yet. Please email fes@fesecurities.in or call 011-23350670 / ${contact.mobile}.`,
         },
         { status: 503 },
       );

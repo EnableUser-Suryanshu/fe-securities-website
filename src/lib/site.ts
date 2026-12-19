@@ -4,6 +4,8 @@
  * Do not add services, figures or regulatory claims that are not published there.
  */
 
+import { cmsSite } from "./cms-site";
+
 export const ORIGINAL_SITE = "https://www.fesecurities.in";
 /** FE Securities’ own documents, served from /public/documents (mirrors the old site’s /wp-content/uploads). */
 export const DOCS = "/documents";
@@ -25,6 +27,19 @@ export const company = {
   },
 } as const;
 
+/** “+91 88269 00414” however an Indian mobile number was typed; other numbers are kept as typed. */
+function phoneNumber(input: string) {
+  const d = input.replace(/\D/g, "");
+  const ten = d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 11 && d.startsWith("0") ? d.slice(1) : d;
+  if (ten.length === 10 && /^[6-9]/.test(ten)) return { display: `+91 ${ten.slice(0, 5)} ${ten.slice(5)}`, digits: ten, e164: `+91${ten}` };
+  return { display: input.trim(), digits: d, e164: input.trim().startsWith("+") ? `+${d}` : d };
+}
+
+// Both numbers can be changed in the admin panel (Contact & escalation).
+const mobile = phoneNumber(cmsSite.contact?.mobile ?? "+91 88269 00414");
+// WhatsApp stays on the earlier mobile number (confirmed by the client, December 2026).
+const whatsapp = phoneNumber(cmsSite.contact?.whatsapp ?? "+91 99103 34461");
+
 export const contact = {
   address: {
     line1: "814, Arunachal Building",
@@ -38,11 +53,12 @@ export const contact = {
     "https://www.google.com/maps?q=Arunachal+Building,+19+Barakhamba+Road,+New+Delhi+110001&output=embed",
   landlines: ["011-23350670", "011-23350672", "011-23317382", "011-23317385"],
   landlineDisplay: "011-23350670 / 0672, 23317382 / 7385",
-  mobile: "+91 88269 00414",
-  mobileHref: "tel:+918826900414",
-  // WhatsApp stays on the earlier mobile number (confirmed by the client, December 2026).
-  whatsapp: "https://api.whatsapp.com/send?phone=919910334461&text=hi",
-  whatsappDisplay: "+91 99103 34461",
+  mobile: mobile.display,
+  /** Ten digits, for running text such as “011-23350670 / 8826900414”. */
+  mobileDigits: mobile.digits,
+  mobileHref: `tel:${mobile.e164}`,
+  whatsapp: `https://api.whatsapp.com/send?phone=${whatsapp.e164.replace("+", "")}&text=hi`,
+  whatsappDisplay: whatsapp.display,
   hours: "Mon – Fri, 9:00 AM – 6:00 PM",
   emails: {
     official: "fes@fesecurities.in",
@@ -136,36 +152,35 @@ export const team = [
   },
 ] as const;
 
-export const escalationMatrix = [
+/** Default escalation matrix, in order (Level 1 first). Editable in the admin panel. */
+export const defaultEscalation: { title: string; name: string; phone: string; email: string }[] = [
   {
-    level: "Level 1",
     title: "Customer Care / Client Servicing",
     name: "Dharampal Singh",
     phone: "8130641462",
     email: "dharampal@fesecurities.in",
   },
   {
-    level: "Level 2",
     title: "Head of Customer Care / Client Servicing",
     name: "Harisankar Dey",
     phone: "9871197743",
     email: "harisankar@fesecurities.in",
   },
   {
-    level: "Level 3",
     title: "Compliance Officer",
     name: "Anil Kumar",
     phone: "9810787578",
     email: "anil@fesecurities.in",
   },
   {
-    level: "Level 4",
     title: "Chief Executive Officer (CEO)",
     name: "Divij Kaul",
     phone: "+91 99103 34461",
     email: "divij@fesecurities.in",
   },
-] as const;
+];
+
+export const escalationMatrix = (cmsSite.contact?.escalation ?? defaultEscalation).map((e, i) => ({ level: `Level ${i + 1}`, ...e }));
 
 export const authorisedPersons = [
   {
@@ -231,7 +246,8 @@ export const bankAccounts = [
 /* Links — preserved exactly from the original website                 */
 /* ------------------------------------------------------------------ */
 
-export const links = {
+/** Addresses as written into the site. The admin panel can override the editable ones (see `links`). */
+export const defaultLinks = {
   openAccount: "https://ekyc.fesecurities.in/",
   reKyc: "https://ekyc.fesecurities.in/rekyc",
   closure: "https://ekyc.fesecurities.in/closureLogin",
@@ -279,6 +295,19 @@ export const links = {
   incapacitatedSopPdf: `${WP}/2026/01/Nomination-SOP-Final-2-8-1.pdf`,
   tariffChartPdf: `${WP}/2026/05/TARIFF-CHART.pdf`,
 } as const;
+
+export type LinkKey = keyof typeof defaultLinks;
+
+/**
+ * Every link the site uses. Portal addresses (Trading & account links) and library entries that
+ * other pages link to (Links & downloads) come from the admin panel when set there.
+ */
+export const links: Record<LinkKey, string> = {
+  ...defaultLinks,
+  ...(Object.fromEntries(
+    Object.entries(cmsSite.links ?? {}).filter(([k, v]) => k in defaultLinks && typeof v === "string" && v),
+  ) as Partial<Record<LinkKey, string>>),
+};
 
 export const platforms = [
   {

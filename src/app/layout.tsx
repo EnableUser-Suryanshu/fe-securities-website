@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { Suspense } from "react";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { ChromeGate } from "@/components/layout/ChromeGate";
 import { InvestorNoticesDialog } from "@/components/layout/InvestorNotices";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,6 +12,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
 import { SITE_URL, jsonLdScript, organizationJsonLd } from "@/lib/seo";
+import { announcements } from "@/lib/investor";
 
 /** EnableStack accessibility widget (github.com/EnableUser-Suryanshu/enablestack-widget). Pin a release tag, never @main. */
 const ENABLESTACK_SRC = "https://cdn.jsdelivr.net/gh/EnableUser-Suryanshu/enablestack-widget@v2.3.1/enablestack-widget.js";
@@ -94,23 +97,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `window.ENABLESTACK_CONFIG=${JSON.stringify(ENABLESTACK_CONFIG)};` }} />
       </head>
       <body className="min-h-dvh overflow-x-clip">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <Preloader />
-        <SmoothScroll />
-        <AnnouncementBar />
-        <Navbar />
+        {/* The site chrome is left out on /studio, the admin panel (see ChromeGate). */}
+        <Suspense fallback={null}>
+          <ChromeGate>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+            >
+              Skip to main content
+            </a>
+            <Preloader />
+            <SmoothScroll />
+            <AnnouncementBar messages={announcements} />
+            <Navbar />
+          </ChromeGate>
+        </Suspense>
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <Footer />
-        <InvestorNoticesDialog />
-        <Cursor />
-        <Script id="enablestack-widget" src={ENABLESTACK_SRC} strategy="afterInteractive" />
+        <Suspense fallback={null}>
+          <ChromeGate>
+            <Footer />
+            <InvestorNoticesDialog />
+            <Cursor />
+            <Script id="enablestack-widget" src={ENABLESTACK_SRC} strategy="afterInteractive" />
+          </ChromeGate>
+        </Suspense>
       </body>
     </html>
   );

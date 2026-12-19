@@ -1,5 +1,5 @@
 /** Portfolio Management Services, as published at fesecurities.in/portfolio-management-services-pms/ */
-import { DOCS } from "@/lib/site";
+import { DOCS, links } from "@/lib/site";
 
 const WP = DOCS;
 
@@ -34,8 +34,9 @@ export const pmsDocuments = {
     { title: "PMS Disclosure Document", note: "November 2025 (copy linked from the main menu)", href: `${WP}/2025/11/PMS-Disclosure-documents-1.pdf` },
     { title: "Disclosure Documents PMS", note: "June 2025", href: `${WP}/2025/06/Disclosure-Documents-PMS.pdf` },
   ],
-  charter: { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: `${WP}/2025/06/Annexure-A-Investor-Charter-in-Respect-of-Portfolio-Management-Services.pdf` },
-  accredited: { title: "Annexure D – Accredited Investor Framework", href: `${WP}/2025/06/Annexure-D-Accredited-Investor-Framework-1.pdf` },
+  // Same entries as in Links & downloads, so a replacement uploaded in the admin panel shows here too.
+  charter: { title: "Annexure A – Investor Charter in respect of Portfolio Management Services", href: links.pmsCharter },
+  accredited: { title: "Annexure D – Accredited Investor Framework", href: links.pmsAccredited },
   feeCalculator: { title: "Fee Calculator (Excel)", href: `${WP}/2025/06/Fee-Calculator.xlsx` },
 } as const;
 

@@ -1,4 +1,4 @@
-import { links } from "./site";
+import { contact, links } from "./site";
 
 export type ServiceLink = { label: string; href: string };
 
@@ -161,7 +161,7 @@ export const accountOpening = {
   aadhaarRule:
     "An individual demat and trading account can be opened online if the mobile number is linked to the Aadhaar. As per the regulations, new accounts cannot be opened if the PAN is not linked with Aadhaar. Even if Aadhaar is successfully linked with PAN, it must still be updated in the IT records, which can take up to 7 working days.",
   courier: "FE SECURITIES PVT LTD, 814 Arunachal Building, 19 Barakhamba Road, New Delhi – 110001",
-  support: "011-23350670 / 8826900414",
+  support: `011-23350670 / ${contact.mobileDigits}`,
   interests: ["Equity", "Equity Derivatives", "IPO", "Bonds", "Depository Services", "All", "Others"],
   incomeProof: [
     "Bank statement (last 6 months) with average balance > Rs. 10,000",
