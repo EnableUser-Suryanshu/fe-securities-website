@@ -1,0 +1,71 @@
+# Makes changes published in the Sanity admin panel (/studio) go live.
+#
+# Every few minutes this job reads the published content from Sanity
+# (scripts/cms-pull.mjs). If anything changed, it commits the new snapshot
+# to main, and that push makes Vercel rebuild www.fesecurities.in.
+# Runs with no published changes do nothing, so they don't deploy.
+#
+# If a Sanity webhook -> Vercel deploy hook is set up later, this can stay
+# as a backstop or be removed.
+
+name: Publish CMS changes
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+    # Weekly: also keeps the schedule from being paused after 60 quiet days.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sanity-publish]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cms-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pull published content from Sanity
+        id: pull
+        run: |
+          out="$(node scripts/cms-pull.mjs)"
+          echo "$out"
+          echo "summary=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if anything changed
+        env:
+          SUMMARY: ${{ steps.pull.outputs.summary }}
+        run: |
+          if git diff --quiet -- src/content; then
+            echo "No published changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/cms-site.json src/content/cms-content.json
+          git commit -q -m "Publish CMS changes from Sanity" -m "$SUMMARY"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "Could not push the content update." >&2
+          exit 1
+
+      - name: Keep the schedule active
+        if: github.event.schedule == '17 3 * * 1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/cms-sync.yml/enable"

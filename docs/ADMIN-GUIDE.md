@@ -18,8 +18,9 @@ The menu on the left lists everything you can edit.
 ## How changes go live
 
 - Editing creates a **draft**. Drafts are saved automatically and are never shown on the website.
-- Press **Publish** (bottom right) when the change is ready. The website rebuilds itself and the change is live in
-  **about two minutes**. Refresh the page to see it.
+- Press **Publish** (bottom right) when the change is ready. The website picks up published changes every few
+  minutes and rebuilds itself, so the change is usually live **within about 10 minutes** (occasionally longer when
+  GitHub is busy). Refresh the page to see it.
 - If the website cannot reach the admin panel while rebuilding, it keeps showing the previous version. Nothing goes
   half-updated. Publish again a few minutes later if a change has not appeared.
 - Every published version is kept. To undo a change, open the document, click the clock icon (**History**) at the top
@@ -110,8 +111,12 @@ An administrator invites people at **sanity.io/manage**: open the **FE Securitie
   `src/content/cms-site.json` (links, contact) and `src/content/cms-content.json` (library, reports, notices).
   `src/lib/site.ts` and `src/lib/investor.ts` (via `src/lib/cms-site.ts` and `cms-content.ts`) lay these over their defaults, so a section that is not set up in the
   CMS falls back to the data in the code.
-- A Sanity webhook on publish calls a Vercel deploy hook, which starts the rebuild. On Vercel, the pull fails the
-  build if Sanity cannot be reached, so the previous deployment stays live. `SKIP_CMS_PULL=1` builds from the
+- `.github/workflows/cms-sync.yml` runs every 5 minutes: it runs the pull and, if a snapshot changed, commits it to
+  `main` as github-actions[bot], which makes Vercel rebuild. Runs with no changes do nothing. It can also be started
+  by hand (Actions → Publish CMS changes → Run workflow) or by a `repository_dispatch` event of type
+  `sanity-publish`. A Sanity webhook → Vercel deploy hook would be faster; it needs someone with Owner or Member
+  rights on the Vercel team to create the hook. On Vercel, the pull fails the build if Sanity cannot be reached, so
+  the previous deployment stays live. `SKIP_CMS_PULL=1` builds from the
   committed snapshots.
 - `npm run cms:pull` refreshes the snapshots locally. `npm run cms:seed` copies the defaults in the code into Sanity,
   creating only documents that do not exist yet.
