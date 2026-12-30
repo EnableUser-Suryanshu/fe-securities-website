@@ -21,7 +21,7 @@ import {
   type DocCategory,
 } from "../src/lib/investor";
 import { SITE_LINK_KEYS } from "../sanity/schemaTypes/siteLinks";
-import { MONTHS } from "../sanity/schemaTypes/shared";
+import { MONTHS, MONTH_NAMES } from "../sanity/schemaTypes/shared";
 
 const dryRun = process.argv.includes("--dry-run");
 const client = getCliClient({ apiVersion: "2025-02-19" });
@@ -51,6 +51,7 @@ for (const [section, years] of [["broker", defaultBrokerComplaints], ["pms", def
         section,
         year: Number(y.year),
         month,
+        title: `${MONTH_NAMES[month - 1]} ${y.year}`,
         url: r.href,
       });
     }

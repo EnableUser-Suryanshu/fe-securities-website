@@ -1,5 +1,6 @@
 import { BellIcon } from "@sanity/icons/Bell";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { SearchableArrayInput, SearchableDocumentInput, SearchablePrimitiveArrayInput } from "../components/search";
 import { emptyRowWarning, linkValidator, requiredInRow } from "./shared";
 
 export const announcement = defineType({
@@ -59,6 +60,7 @@ export const notices = defineType({
   title: "Notices & announcements",
   type: "document",
   icon: BellIcon,
+  components: { input: SearchableDocumentInput },
   fields: [
     defineField({
       name: "announcements",
@@ -66,6 +68,7 @@ export const notices = defineType({
       description: "The short messages that rotate in the bar at the top of every page. Drag to reorder.",
       type: "array",
       of: [defineArrayMember({ type: "announcement" })],
+      components: { input: SearchableArrayInput },
     }),
     defineField({
       name: "bulletins",
@@ -73,6 +76,7 @@ export const notices = defineType({
       description: "The numbered notices on the Notices page.",
       type: "array",
       of: [defineArrayMember({ type: "text", rows: 3 })],
+      components: { input: SearchablePrimitiveArrayInput },
     }),
     defineField({
       name: "letters",
@@ -80,6 +84,7 @@ export const notices = defineType({
       description: "Shown on the Notices page, below the notices.",
       type: "array",
       of: [defineArrayMember({ type: "letter" })],
+      components: { input: SearchableArrayInput },
     }),
   ],
   preview: { prepare: () => ({ title: "Notices & announcements" }) },

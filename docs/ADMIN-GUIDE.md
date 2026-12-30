@@ -29,6 +29,17 @@ The menu on the left lists everything you can edit.
 - Every published version is kept. To undo a change, open the document, click the clock icon (**History**) at the top
   right, choose an earlier version and press **Restore**.
 
+## Finding things
+
+- **Search this page** (top of Links & downloads, Trading & account links, Contact & escalation and Notices &
+  announcements): type any part of a title, a link or an uploaded file's name, for example `tariff`, `nomination` or
+  `ACCOUNT-OPENING`. Only matching entries stay on screen, in every section of the page at once. Clear the search
+  (the × button) to see everything again; dragging entries into a new order works only when the search is empty.
+- **Complaint reports**: use **Search list** at the top of either list and type a month, a year or both, for example
+  `November`, `2026` or `November 2026`.
+- **Search everything**: the magnifying glass at the top left of the admin panel searches all reports and pages at
+  once.
+
 ## Monthly complaint reports
 
 Menu: **Investor complaints (stock broker & DP)** or **PMS complaints**

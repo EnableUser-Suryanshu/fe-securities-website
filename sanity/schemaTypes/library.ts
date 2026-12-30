@@ -2,6 +2,7 @@ import { DocumentsIcon } from "@sanity/icons/Documents";
 import { LinkIcon } from "@sanity/icons/Link";
 import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { SearchableArrayInput, SearchableDocumentInput } from "../components/search";
 import { FILE_ACCEPT, emptyRowWarning, fileOrLink, linkValidator, requiredInRow } from "./shared";
 
 /** One entry in the Links & downloads library: an uploaded file or a link. */
@@ -65,12 +66,14 @@ export const library = defineType({
   title: "Links & downloads",
   type: "document",
   icon: DocumentsIcon,
+  components: { input: SearchableDocumentInput },
   fields: LIBRARY_SECTIONS.map((s) =>
     defineField({
       name: s.name,
       title: s.title,
       type: "array",
       of: [defineArrayMember({ type: "libraryItem" })],
+      components: { input: SearchableArrayInput },
     }),
   ),
   preview: { prepare: () => ({ title: "Links & downloads" }) },

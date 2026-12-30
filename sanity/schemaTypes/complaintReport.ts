@@ -1,5 +1,6 @@
 import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { defineField, defineType } from "sanity";
+import { ReportTitleInput } from "../components/ReportTitleInput";
 import { apiVersion } from "../env";
 import { FILE_ACCEPT, MONTH_NAMES, linkValidator } from "./shared";
 
@@ -18,7 +19,16 @@ export const complaintReport = defineType({
   title: "Complaint report",
   type: "document",
   icon: DocumentPdfIcon,
+  components: { input: ReportTitleInput },
   fields: [
+    defineField({
+      name: "title",
+      title: "Title",
+      description: "Set automatically from the month and year, so reports can be found by searching.",
+      type: "string",
+      hidden: true,
+      readOnly: true,
+    }),
     defineField({
       name: "section",
       title: "Section",

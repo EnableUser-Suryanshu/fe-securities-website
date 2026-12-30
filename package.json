@@ -18,6 +18,7 @@
     "@react-three/fiber": "^9.8.1",
     "@sanity/client": "^8.18.0",
     "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "^4.4.17",
     "@sanity/vision": "^7.1.0",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",

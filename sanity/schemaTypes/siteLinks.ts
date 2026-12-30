@@ -1,5 +1,6 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType } from "sanity";
+import { SearchableDocumentInput } from "../components/search";
 import { linkValidator } from "./shared";
 
 /**
@@ -42,6 +43,7 @@ export const siteLinks = defineType({
   title: "Trading & account links",
   type: "document",
   icon: LinkIcon,
+  components: { input: SearchableDocumentInput },
   fieldsets: [
     { name: "account", title: "Account opening & KYC", options: { collapsible: true } },
     { name: "trading", title: "Trading platforms & client portals", options: { collapsible: true } },

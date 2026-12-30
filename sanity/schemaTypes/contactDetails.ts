@@ -1,5 +1,6 @@
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { SearchableArrayInput, SearchableDocumentInput } from "../components/search";
 import { emptyRowWarning, requiredInRow } from "./shared";
 
 const phoneRule = (value: string | undefined) =>
@@ -28,6 +29,7 @@ export const contactDetails = defineType({
   title: "Contact & escalation",
   type: "document",
   icon: UsersIcon,
+  components: { input: SearchableDocumentInput },
   fields: [
     defineField({
       name: "mobile",
@@ -49,6 +51,7 @@ export const contactDetails = defineType({
       description: "In order: the first person is Level 1. Drag to reorder.",
       type: "array",
       of: [defineArrayMember({ type: "escalationContact" })],
+      components: { input: SearchableArrayInput },
       validation: (r) => r.required().min(1),
     }),
   ],
