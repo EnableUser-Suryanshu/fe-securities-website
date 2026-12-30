@@ -1,6 +1,6 @@
 import { BellIcon } from "@sanity/icons/Bell";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { linkValidator } from "./shared";
+import { emptyRowWarning, linkValidator, requiredInRow } from "./shared";
 
 export const announcement = defineType({
   name: "announcement",
@@ -12,18 +12,22 @@ export const announcement = defineType({
       title: "Message",
       type: "string",
       description: "Keep it to one short sentence.",
-      validation: (r) => r.required().max(160),
+      validation: (r) => r.custom(requiredInRow).max(160),
     }),
-    defineField({ name: "cta", title: "Link text", type: "string", validation: (r) => r.required().max(30) }),
+    defineField({ name: "cta", title: "Link text", type: "string", validation: (r) => r.custom(requiredInRow).max(30) }),
     defineField({
       name: "href",
       title: "Link",
       type: "string",
       description: "A page on this website (/notices) or a full address (https://…).",
-      validation: (r) => r.required().custom(linkValidator),
+      validation: (r) => [r.custom(requiredInRow), r.custom(linkValidator)],
     }),
   ],
-  preview: { select: { title: "text", subtitle: "cta" } },
+  validation: (r) => r.custom(emptyRowWarning).warning(),
+  preview: {
+    select: { title: "text", subtitle: "cta" },
+    prepare: ({ title, subtitle }) => ({ title: title || "Empty row (not shown on the website)", subtitle }),
+  },
 });
 
 export const letter = defineType({
@@ -31,18 +35,22 @@ export const letter = defineType({
   title: "Letter to clients",
   type: "object",
   fields: [
-    defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.custom(requiredInRow) }),
     defineField({
       name: "body",
       title: "Letter",
       type: "text",
       rows: 8,
       description: "Leave an empty line between paragraphs.",
-      validation: (r) => r.required(),
+      validation: (r) => r.custom(requiredInRow),
     }),
     defineField({ name: "signedBy", title: "Signed by", type: "string" }),
   ],
-  preview: { select: { title: "title", subtitle: "signedBy" } },
+  validation: (r) => r.custom(emptyRowWarning).warning(),
+  preview: {
+    select: { title: "title", subtitle: "signedBy" },
+    prepare: ({ title, subtitle }) => ({ title: title || "Empty row (not shown on the website)", subtitle }),
+  },
 });
 
 /** The rotating bar at the top of every page, and the notice board on /notices. */

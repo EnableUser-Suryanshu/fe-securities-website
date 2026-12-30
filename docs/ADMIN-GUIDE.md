@@ -18,9 +18,12 @@ The menu on the left lists everything you can edit.
 ## How changes go live
 
 - Editing creates a **draft**. Drafts are saved automatically and are never shown on the website.
-- Press **Publish** (bottom right) when the change is ready. The website picks up published changes every few
-  minutes and rebuilds itself, so the change is usually live **within about 10 minutes** (occasionally longer when
-  GitHub is busy). Refresh the page to see it.
+- Press **Publish** (bottom right) when the change is ready. The website then updates itself; refresh the page to see
+  the change. **For now this can take a few hours.** Once EnableUser finishes the last setup step it will take about
+  2–3 minutes, and this guide will be updated.
+- **If Publish is greyed out**, something on the page needs fixing. Click the red icon at the top of the form to see
+  what and where (for example a missing title, or a report for a month that already has one). Rows left completely
+  empty don't block publishing: they show a yellow warning and are simply left off the website.
 - If the website cannot reach the admin panel while rebuilding, it keeps showing the previous version. Nothing goes
   half-updated. Publish again a few minutes later if a change has not appeared.
 - Every published version is kept. To undo a change, open the document, click the clock icon (**History**) at the top
@@ -111,11 +114,14 @@ An administrator invites people at **sanity.io/manage**: open the **FE Securitie
   `src/content/cms-site.json` (links, contact) and `src/content/cms-content.json` (library, reports, notices).
   `src/lib/site.ts` and `src/lib/investor.ts` (via `src/lib/cms-site.ts` and `cms-content.ts`) lay these over their defaults, so a section that is not set up in the
   CMS falls back to the data in the code.
-- `.github/workflows/cms-sync.yml` runs every 5 minutes: it runs the pull and, if a snapshot changed, commits it to
-  `main` as github-actions[bot], which makes Vercel rebuild. Runs with no changes do nothing. It can also be started
-  by hand (Actions → Publish CMS changes → Run workflow) or by a `repository_dispatch` event of type
-  `sanity-publish`. A Sanity webhook → Vercel deploy hook would be faster; it needs someone with Owner or Member
-  rights on the Vercel team to create the hook. On Vercel, the pull fails the build if Sanity cannot be reached, so
+- `.github/workflows/cms-sync.yml` runs the pull and, if a snapshot changed, commits it to `main` as
+  github-actions[bot], which makes Vercel rebuild. Runs with no changes do nothing. Its 5-minute schedule is what
+  currently picks up publishes, but GitHub only runs it every few hours. It can be started by hand (Actions → Publish
+  CMS changes → Run workflow) or by a `repository_dispatch` event (`{"event_type": "sanity-publish"}`) sent to
+  `https://api.github.com/repos/EnableUser-Suryanshu/fe-securities-website/dispatches`.
+- Not set up yet: a Sanity webhook that sends that event on every publish, authorised by a fine-grained GitHub token
+  limited to this repository (Contents: read and write). That brings publishing down to 2–3 minutes. When the token
+  expires, the webhook stops working until a new token is pasted in. On Vercel, the pull fails the build if Sanity cannot be reached, so
   the previous deployment stays live. `SKIP_CMS_PULL=1` builds from the
   committed snapshots.
 - `npm run cms:pull` refreshes the snapshots locally. `npm run cms:seed` copies the defaults in the code into Sanity,

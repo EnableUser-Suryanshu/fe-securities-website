@@ -2,7 +2,7 @@ import { DocumentsIcon } from "@sanity/icons/Documents";
 import { LinkIcon } from "@sanity/icons/Link";
 import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { FILE_ACCEPT, fileOrLink, linkValidator } from "./shared";
+import { FILE_ACCEPT, emptyRowWarning, fileOrLink, linkValidator, requiredInRow } from "./shared";
 
 /** One entry in the Links & downloads library: an uploaded file or a link. */
 export const libraryItem = defineType({
@@ -10,7 +10,7 @@ export const libraryItem = defineType({
   title: "Document or link",
   type: "object",
   fields: [
-    defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.custom(requiredInRow) }),
     defineField({
       name: "file",
       title: "File",
@@ -35,12 +35,12 @@ export const libraryItem = defineType({
       hidden: ({ value }) => !value,
     }),
   ],
-  validation: (r) => r.custom(fileOrLink),
+  validation: (r) => [r.custom(fileOrLink), r.custom(emptyRowWarning).warning()],
   preview: {
     select: { title: "title", fileName: "file.asset.originalFilename", url: "url", key: "key" },
     prepare({ title, fileName, url, key }) {
       return {
-        title,
+        title: title || "Empty row (not shown on the website)",
         subtitle: `${fileName || url || "No file or link yet"}${key ? " · used elsewhere" : ""}`,
         media: fileName || /\.(pdf|docx?|xlsx?|zip)$/i.test(url ?? "") ? DocumentPdfIcon : LinkIcon,
       };

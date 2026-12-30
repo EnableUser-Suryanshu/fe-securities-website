@@ -1,5 +1,6 @@
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { emptyRowWarning, requiredInRow } from "./shared";
 
 const phoneRule = (value: string | undefined) =>
   !value || /^\+?[\d\s-]{8,}$/.test(value.trim()) ? true : "Enter digits only, for example +91 88269 00414 or 9810787578.";
@@ -9,12 +10,16 @@ export const escalationContact = defineType({
   title: "Escalation contact",
   type: "object",
   fields: [
-    defineField({ name: "title", title: "Designation", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "name", title: "Name", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "phone", title: "Phone", type: "string", validation: (r) => r.required().custom(phoneRule) }),
-    defineField({ name: "email", title: "Email", type: "string", validation: (r) => r.required().email() }),
+    defineField({ name: "title", title: "Designation", type: "string", validation: (r) => r.custom(requiredInRow) }),
+    defineField({ name: "name", title: "Name", type: "string", validation: (r) => r.custom(requiredInRow) }),
+    defineField({ name: "phone", title: "Phone", type: "string", validation: (r) => [r.custom(requiredInRow), r.custom(phoneRule)] }),
+    defineField({ name: "email", title: "Email", type: "string", validation: (r) => [r.custom(requiredInRow), r.email()] }),
   ],
-  preview: { select: { title: "name", subtitle: "title" } },
+  validation: (r) => r.custom(emptyRowWarning).warning(),
+  preview: {
+    select: { title: "name", subtitle: "title" },
+    prepare: ({ title, subtitle }) => ({ title: title || "Empty row (not shown on the website)", subtitle }),
+  },
 });
 
 /** Phone numbers shown across the site, and the escalation matrix on /contact. */

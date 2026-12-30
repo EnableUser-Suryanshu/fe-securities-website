@@ -42,7 +42,7 @@
     "fatcaIndividual": "/documents/2020/11/FATCA-INDVL.zip",
     "fatcaCompany": "/documents/2020/11/FATCA-CO.zip",
     "fatcaHuf": "/documents/2020/11/FATCA-HUF.zip",
-    "dpAccountOpeningForm": "/documents/2026/05/ACCOUNT-OPENING-FORM.pdf",
+    "dpAccountOpeningForm": "https://cdn.sanity.io/files/zt8586e4/production/68abc88a90b295fa5d4fc567084baafbb0e11d5f.pdf",
     "nominationForm": "/documents/2026/12/NOMINATION-FORM.pdf",
     "smsAlertsForm": "/documents/2026/12/SMS-ALERTS-FORM.pdf",
     "saralForm": "/documents/2026/06/NEW-SARAL-FORM.pdf",

@@ -95,12 +95,14 @@ function transform(r) {
     return years.size ? [...years].map(([year, reports]) => ({ year, reports })) : null;
   };
 
+  // Empty or half-filled escalation rows are left out rather than shown with blanks.
+  const escalation = (r.contact?.escalation ?? []).filter((e) => clean(e.name) && clean(e.phone));
   const contact =
-    r.contact && clean(r.contact.mobile) && clean(r.contact.whatsapp) && r.contact.escalation?.length
+    r.contact && clean(r.contact.mobile) && clean(r.contact.whatsapp) && escalation.length
       ? {
           mobile: clean(r.contact.mobile),
           whatsapp: clean(r.contact.whatsapp),
-          escalation: r.contact.escalation.map((e) => ({ title: clean(e.title), name: clean(e.name), phone: clean(e.phone), email: clean(e.email) })),
+          escalation: escalation.map((e) => ({ title: clean(e.title), name: clean(e.name), phone: clean(e.phone), email: clean(e.email) })),
         }
       : null;
 
